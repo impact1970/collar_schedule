@@ -30,7 +30,7 @@ jobs:
       - name: Fetch LIHKG & Parse Schedule
         run: python scripts/fetch_collar.py
 
-     - name: Commit and push updated schedule.json
+      - name: Commit and push updated schedule.json
         run: |
           if [ ! -f schedule.json ]; then
             echo "本次未產生 schedule.json，略過提交。"
