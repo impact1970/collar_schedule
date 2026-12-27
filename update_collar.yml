@@ -1,0 +1,8 @@
+your-repo/
+├── index.html                          # 前台網頁 App
+├── schedule.json                       # 自動產生的行程資料（首次執行會自動建立）
+├── scripts/
+│   └── fetch_collar.py                 # 爬蟲與 Gemini AI 解析腳本
+└── .github/
+    └── workflows/
+        └── update_collar.yml           # GitHub Actions 定時排程設定
