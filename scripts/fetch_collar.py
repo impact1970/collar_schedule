@@ -51,10 +51,12 @@ def fetch_latest_collar_post():
         )
         page = context.new_page()
 
+        # 1. 前往連登音樂台
         print("正在前往連登音樂台...")
         page.goto("https://lihkg.com/category/21", wait_until="domcontentloaded", timeout=45000)
         page.wait_for_timeout(5000)
 
+        # 2. 取得音樂台最新帖子列表
         cat_data = page.evaluate("""async () => {
             const res = await fetch('https://lihkg.com/api_v2/thread/category?cat_id=21&page=1&count=60');
             if (!res.ok) return { error: res.status };
@@ -65,6 +67,7 @@ def fetch_latest_collar_post():
             browser.close()
             raise RuntimeError(f"無法讀取音樂台列表（可能被 Cloudflare 阻擋）：{cat_data}")
 
+        # 3. 尋找期數最大的《COLLAR討論區》帖子
         items = cat_data.get("response", {}).get("items", [])
         candidates = []
         for item in items:
@@ -84,32 +87,49 @@ def fetch_latest_collar_post():
         thread_url = f"https://lihkg.com/thread/{thread_id}/page/1"
         print(f"找到最新帖子：({latest_issue}) {thread_title} -> {thread_url}")
 
-        thread_data = page.evaluate(f"""async () => {{
-            const res = await fetch('https://lihkg.com/api_v2/thread/{thread_id}/page/1');
-            if (!res.ok) return {{ error: res.status }};
-            return await res.json();
-        }}""")
+        # 4. 直接打開帖子網頁，攔截連登前端自帶驗證標頭的 API 回應
+        thread_data = None
+        try:
+            with page.expect_response(
+                lambda r: r.request.method == "GET"
+                and f"/api_v2/thread/{thread_id}/page/1" in r.url
+                and r.status == 200,
+                timeout=30000,
+            ) as resp_info:
+                page.goto(thread_url, wait_until="domcontentloaded", timeout=45000)
+            thread_data = resp_info.value.json()
+        except Exception as e:
+            print(f"攔截 API 回應失敗，改用網頁文字備援：{e}")
+
+        # 備援：若 API 攔截不到或失敗，直接讀取已渲染的網頁樓層文字
+        fallback_text = ""
+        if not thread_data or thread_data.get("success") != 1:
+            page.wait_for_timeout(4000)
+            fallback_text = page.evaluate("""() => {
+                const posts = Array.from(document.querySelectorAll('div[data-post-id]'));
+                return posts.length > 0 ? posts[0].innerText : '';
+            }""")
 
         browser.close()
 
-        if not thread_data or thread_data.get("error") or thread_data.get("success") != 1:
+        if thread_data and thread_data.get("success") == 1:
+            resp = thread_data.get("response", {})
+            pinned = resp.get("pinned_post")
+            first_post = resp.get("item_data", [{}])[0]
+
+            raw_html = (
+                pinned.get("msg", "")
+                if pinned and len(pinned.get("msg", "")) > 80
+                else first_post.get("msg", "")
+            )
+            text = re.sub(r"<br\s*/?>", "\n", raw_html, flags=re.IGNORECASE)
+            text = re.sub(r"</(p|div|li)>", "\n", text, flags=re.IGNORECASE)
+            text = re.sub(r"<[^>]+>", "", text)
+            text = html.unescape(text).strip()
+        elif fallback_text.strip():
+            text = fallback_text.strip()
+        else:
             raise RuntimeError(f"無法讀取帖子內容：{thread_data}")
-
-        resp = thread_data.get("response", {})
-        pinned = resp.get("pinned_post")
-        first_post = resp.get("item_data", [{}])[0]
-
-        raw_html = (
-            pinned.get("msg", "")
-            if pinned and len(pinned.get("msg", "")) > 80
-            else first_post.get("msg", "")
-        )
-
-        # 清理 HTML 標籤與轉義字元，保留換行
-        text = re.sub(r"<br\s*/?>", "\n", raw_html, flags=re.IGNORECASE)
-        text = re.sub(r"</(p|div|li)>", "\n", text, flags=re.IGNORECASE)
-        text = re.sub(r"<[^>]+>", "", text)
-        text = html.unescape(text).strip()
 
         return {
             "issue": latest_issue,
