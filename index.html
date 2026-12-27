@@ -3,16 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#020617">
+    <meta name="theme-color" content="#07070c">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>COLLAR 行程與新聞追蹤 | Schedule & News</title>
+    <title>COLLAR // SCHEDULE — 行程與新聞追蹤</title>
+
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Noto Sans TC -->
+
+    <!-- Google Fonts: Orbitron (未來感字標), Inter, Noto Sans TC -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Orbitron:ital,wght@0,700;0,900;1,800;1,900&display=swap" rel="stylesheet">
+
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -20,301 +23,457 @@
                 extend: {
                     fontFamily: {
                         sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                        cyber: ['Orbitron', 'Inter', 'sans-serif'],
                     }
                 }
             }
         }
     </script>
+
     <style>
+        :root {
+            --obsidian: #07070c;
+            --ticket-bg: #11111b;
+            --neon-magenta: #d946ef;
+            --neon-purple: #a855f7;
+            --acid-lime: #ccff00;
+        }
+
+        body {
+            background-color: var(--obsidian);
+            color: #f1f5f9;
+            overflow-x: hidden;
+        }
+
+        /* 隱藏捲軸但保留滑動功能 */
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        .bg-stage-glow {
+
+        /* 暗黑賽博格線與舞台聚光燈光束背景 */
+        .stage-backdrop {
+            background-color: #07070c;
             background-image:
-                radial-gradient(circle at 12% 8%, rgba(168, 85, 247, 0.18) 0%, transparent 45%),
-                radial-gradient(circle at 88% 18%, rgba(236, 72, 153, 0.15) 0%, transparent 45%),
-                radial-gradient(circle at 50% 92%, rgba(6, 182, 212, 0.12) 0%, transparent 50%);
+                radial-gradient(ellipse 65% 40% at 15% -5%, rgba(217, 70, 239, 0.22) 0%, transparent 65%),
+                radial-gradient(ellipse 60% 45% at 85% -10%, rgba(139, 92, 246, 0.22) 0%, transparent 65%),
+                radial-gradient(ellipse 50% 30% at 50% 0%, rgba(168, 85, 247, 0.14) 0%, transparent 60%),
+                linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+            background-attachment: fixed;
         }
-        .glass-card {
-            background: rgba(15, 23, 42, 0.74);
+
+        /* 液態銀鉻金屬字標 */
+        .chrome-wordmark {
+            background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 38%, #94a3b8 54%, #f8fafc 76%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 0 14px rgba(217, 70, 239, 0.28));
+        }
+
+        /* 頂部科技感切角邊框 */
+        .cyber-header-frame {
+            background: linear-gradient(180deg, rgba(17, 17, 27, 0.92) 0%, rgba(10, 10, 18, 0.96) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 28px rgba(168, 85, 247, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        }
+
+        /* 霓虹跑馬燈列 */
+        .neon-marquee-bar {
+            background: rgba(13, 10, 22, 0.88);
+            border-top: 1px solid rgba(217, 70, 239, 0.65);
+            border-bottom: 1px solid rgba(168, 85, 247, 0.65);
+            box-shadow: 0 0 18px rgba(217, 70, 239, 0.22), inset 0 0 14px rgba(217, 70, 239, 0.1);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 32s linear infinite;
+        }
+
+        .neon-marquee-bar:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* 電子演唱會門票卡片 (Concert Pass Ticket) */
+        .ticket-card {
+            position: relative;
+            background: linear-gradient(145deg, #141422 0%, #0e0e18 100%);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            border-radius: 18px;
+            display: flex;
+            overflow: hidden;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .ticket-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(217, 70, 239, 0.45);
+            box-shadow: 0 12px 30px -10px rgba(217, 70, 239, 0.22);
+        }
+
+        /* 左上角鐳射銀鉻反光角 */
+        .ticket-holo-corner {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 82px;
+            height: 82px;
+            background: linear-gradient(135deg,
+                rgba(255, 255, 255, 0.34) 0%,
+                rgba(192, 132, 252, 0.28) 24%,
+                rgba(34, 211, 238, 0.22) 44%,
+                transparent 62%);
+            clip-path: polygon(0 0, 100% 0, 0 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* 門票右側撕線區與上下半圓缺口 */
+        .ticket-stub {
+            position: relative;
+            border-left: 1.5px dashed rgba(255, 255, 255, 0.18);
+            background: rgba(8, 8, 15, 0.45);
+        }
+
+        .ticket-stub::before,
+        .ticket-stub::after {
+            content: "";
+            position: absolute;
+            left: -10px;
+            width: 19px;
+            height: 19px;
+            border-radius: 9999px;
+            background-color: var(--obsidian);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            z-index: 5;
+        }
+
+        .ticket-stub::before { top: -10px; }
+        .ticket-stub::after { bottom: -10px; }
+
+        /* 純 CSS 門票條碼 */
+        .ticket-barcode {
+            width: 100%;
+            height: 62px;
+            border-radius: 4px;
+            opacity: 0.72;
+            background-image: repeating-linear-gradient(
+                to bottom,
+                rgba(226, 232, 240, 0.85) 0px, rgba(226, 232, 240, 0.85) 2px,
+                transparent 2px, transparent 5px,
+                rgba(226, 232, 240, 0.65) 5px, rgba(226, 232, 240, 0.65) 6px,
+                transparent 6px, transparent 8px,
+                rgba(226, 232, 240, 0.9) 8px, rgba(226, 232, 240, 0.9) 11px,
+                transparent 11px, transparent 14px
+            );
+        }
+
+        /* 霓虹 Google Calendar 按鈕 */
+        .btn-gcal-neon {
+            background: rgba(217, 70, 239, 0.14);
+            border: 1px solid rgba(217, 70, 239, 0.75);
+            color: #f5d0fe;
+            box-shadow: 0 0 12px rgba(217, 70, 239, 0.22);
+            transition: all 0.2s ease;
+        }
+
+        .btn-gcal-neon:hover {
+            background: rgba(217, 70, 239, 0.28);
+            border-color: #f0abfc;
+            color: #ffffff;
+            box-shadow: 0 0 18px rgba(217, 70, 239, 0.45);
+        }
+
+        /* Cyber 玻璃卡片 */
+        .cyber-panel {
+            background: rgba(17, 17, 27, 0.82);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+        }
+
+        /* Cyber Toggle Switch */
+        .cyber-switch {
+            position: relative;
+            width: 38px;
+            height: 20px;
+            background: #1e1e2e;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 9999px;
+            transition: all 0.2s ease;
+        }
+
+        .cyber-switch::after {
+            content: "";
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 14px;
+            height: 14px;
+            border-radius: 9999px;
+            background: #94a3b8;
+            transition: all 0.2s ease;
+        }
+
+        input:checked + .cyber-switch {
+            background: rgba(217, 70, 239, 0.3);
+            border-color: #e879f9;
+            box-shadow: 0 0 10px rgba(217, 70, 239, 0.35);
+        }
+
+        input:checked + .cyber-switch::after {
+            transform: translateX(18px);
+            background: #f5d0fe;
         }
     </style>
 </head>
-<body class="bg-slate-950 bg-stage-glow text-slate-100 min-h-screen pb-24 md:pb-12 selection:bg-fuchsia-500/30 selection:text-fuchsia-200 antialiased">
 
-    <!-- ==================== 頂部導覽列與雲端狀態列 ==================== -->
-    <header class="sticky top-0 z-40 bg-slate-950/88 backdrop-blur-xl border-b border-white/10">
-        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 via-fuchsia-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-fuchsia-500/25 shrink-0">
-                    <span class="font-black text-white text-lg tracking-tighter">C</span>
-                </div>
-                <div class="min-w-0">
-                    <h1 class="text-base sm:text-lg font-extrabold tracking-tight bg-gradient-to-r from-white via-fuchsia-200 to-cyan-200 bg-clip-text text-transparent truncate">
-                        COLLAR 行程與新聞追蹤
+<body class="stage-backdrop min-h-screen flex flex-col justify-between pb-24 md:pb-8 selection:bg-fuchsia-500/30 selection:text-fuchsia-200 antialiased">
+
+    <!-- ==================== 頂部科技框導覽列 ==================== -->
+    <div class="sticky top-0 z-40 pt-2.5 px-3 sm:px-5 bg-gradient-to-b from-[#07070c] via-[#07070c]/90 to-transparent">
+        <header class="max-w-6xl mx-auto cyber-header-frame rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+            <!-- 左側：未來感銀鉻字標 -->
+            <div class="min-w-0">
+                <div class="flex items-center gap-2.5">
+                    <h1 class="font-cyber italic font-black text-xl sm:text-3xl tracking-wider chrome-wordmark leading-none truncate">
+                        COLLAR // SCHEDULE
                     </h1>
-                    <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-400">
-                        <span id="dataSourceBadge" class="inline-flex items-center gap-1 text-emerald-300 font-medium">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                            載入中...
-                        </span>
-                        <span class="hidden sm:inline">•</span>
-                        <span id="lastUpdatedLabel" class="truncate">更新時間：--</span>
-                    </div>
                 </div>
-            </div>
-
-            <!-- Desktop 導覽按鈕 -->
-            <nav class="hidden md:flex items-center gap-1 bg-slate-900/90 p-1 rounded-xl border border-white/10 shrink-0">
-                <button onclick="switchTab('schedule')" data-tab-btn="schedule" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 cursor-pointer">
-                    <span>📅</span> 行程表
-                </button>
-                <button onclick="switchTab('news')" data-tab-btn="news" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 cursor-pointer">
-                    <span>📰</span> 最新新聞
-                </button>
-                <button onclick="switchTab('sync')" data-tab-btn="sync" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 cursor-pointer">
-                    <span>⚡</span> 更新行程
-                </button>
-            </nav>
-        </div>
-
-        <!-- 頂部最新連登帖資訊條 -->
-        <div class="bg-slate-900/70 border-t border-white/5">
-            <div class="max-w-5xl mx-auto px-4 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <div class="flex items-center gap-2 min-w-0">
-                    <span id="issueBadge" class="px-2 py-0.5 rounded-md bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/30 font-bold shrink-0">
-                        連登 (1360)
+                <div class="mt-1.5 flex flex-wrap items-center gap-2 text-[11px]">
+                    <span id="syncStatusPill" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 font-semibold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        載入行程中...
                     </span>
-                    <span id="threadTitleLabel" class="text-slate-300 truncate">COLLAR討論區 (1360)</span>
-                </div>
-                <div class="flex items-center gap-2 shrink-0">
-                    <button onclick="reloadCloudSchedule(true)" title="重新讀取雲端 schedule.json 並重設本機覆蓋" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/10 text-[11px] font-semibold transition cursor-pointer">
-                        🔄 同步雲端 / 重設
-                    </button>
-                    <a id="threadLinkBtn" href="https://lih.kg/GdfhMgX" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 text-[11px] font-semibold transition">
-                        前往最新連登帖 ↗
-                    </a>
+                    <span id="lastUpdatedLabel" class="text-slate-400 hidden sm:inline">更新：--</span>
                 </div>
             </div>
+
+            <!-- 右側：版本標章 + 桌面導覽 -->
+            <div class="flex flex-col items-end gap-1.5 shrink-0">
+                <span class="font-cyber text-[10px] tracking-widest text-slate-400 uppercase hidden sm:inline">
+                    FAN-MADE TRACKER // VER. 2.5
+                </span>
+                <nav class="hidden md:flex items-center gap-1.5 bg-[#0a0a12] p-1 rounded-xl border border-white/10">
+                    <button onclick="switchTab('schedule')" data-tab-btn="schedule" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
+                        行程表
+                    </button>
+                    <button onclick="switchTab('news')" data-tab-btn="news" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
+                        新聞
+                    </button>
+                    <button onclick="switchTab('tools')" data-tab-btn="tools" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
+                        工具
+                    </button>
+                    <a id="headerForumLink" href="https://lih.kg/GdfhMgX" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-cyan-300 hover:bg-cyan-500/15 border border-cyan-500/30 transition">
+                        討論區 ↗
+                    </a>
+                </nav>
+            </div>
+        </header>
+    </div>
+
+    <!-- ==================== 霓虹跑馬燈公告列 ==================== -->
+    <div class="mt-3 neon-marquee-bar py-2">
+        <div id="marqueeTrack" class="marquee-track text-xs sm:text-sm font-semibold tracking-wide text-fuchsia-100">
+            <span class="px-8">⚡ 正在同步連登討論區行程...</span>
+            <span class="px-8">⚡ 正在同步連登討論區行程...</span>
         </div>
-    </header>
+    </div>
 
     <!-- ==================== 主內容區域 ==================== -->
-    <main class="max-w-5xl mx-auto px-4 pt-5 space-y-6">
+    <main class="max-w-6xl w-full mx-auto px-3 sm:px-5 pt-5 flex-grow space-y-6">
 
-        <!-- 下一場活動即時倒數橫幅 -->
-        <section id="countdownBanner" class="glass-card rounded-2xl p-4 sm:p-5 relative overflow-hidden shadow-xl shadow-purple-950/30">
-            <div class="absolute -right-10 -top-10 w-44 h-44 bg-fuchsia-500/15 rounded-full blur-2xl pointer-events-none"></div>
-            <div class="relative flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div class="space-y-1">
-                    <div class="flex items-center gap-2">
-                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gradient-to-r from-purple-500/30 to-fuchsia-500/30 text-fuchsia-200 border border-fuchsia-400/30 uppercase tracking-wider">
-                            Next Event 倒數
-                        </span>
-                        <span id="countdownDateBadge" class="text-xs text-cyan-300 font-medium">--</span>
-                    </div>
-                    <h2 id="countdownTitle" class="text-base sm:text-lg font-bold text-white leading-snug">正在計算下一場行程...</h2>
-                    <p id="countdownMeta" class="text-xs text-slate-400">--</p>
-                </div>
-
-                <div class="flex items-center gap-2 self-start sm:self-center shrink-0">
-                    <div class="bg-slate-900/90 border border-white/10 rounded-xl px-3 py-2 text-center min-w-[54px]">
-                        <div id="cdDays" class="text-lg sm:text-xl font-extrabold text-cyan-300 tabular-nums">00</div>
-                        <div class="text-[10px] text-slate-400">日</div>
-                    </div>
-                    <div class="bg-slate-900/90 border border-white/10 rounded-xl px-3 py-2 text-center min-w-[54px]">
-                        <div id="cdHours" class="text-lg sm:text-xl font-extrabold text-fuchsia-300 tabular-nums">00</div>
-                        <div class="text-[10px] text-slate-400">時</div>
-                    </div>
-                    <div class="bg-slate-900/90 border border-white/10 rounded-xl px-3 py-2 text-center min-w-[54px]">
-                        <div id="cdMins" class="text-lg sm:text-xl font-extrabold text-purple-300 tabular-nums">00</div>
-                        <div class="text-[10px] text-slate-400">分</div>
-                    </div>
-                    <div class="bg-slate-900/90 border border-white/10 rounded-xl px-3 py-2 text-center min-w-[54px]">
-                        <div id="cdSecs" class="text-lg sm:text-xl font-extrabold text-white tabular-nums">00</div>
-                        <div class="text-[10px] text-slate-400">秒</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== 分頁一：行程表 ==================== -->
+        <!-- ==================== 分頁一：行程表 (電子門票網格) ==================== -->
         <section id="tab-schedule" class="tab-panel space-y-6">
-            <!-- 篩選控制列 -->
-            <div class="glass-card rounded-2xl p-4 space-y-4">
-                <div class="space-y-2">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">成員篩選</span>
-                        <button onclick="exportFilteredICS()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 transition flex items-center gap-1.5 cursor-pointer">
-                            <span>📥</span> 匯出全部篩選行程 (.ics)
-                        </button>
-                    </div>
-                    <div id="memberFilterContainer" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+
+            <!-- 成員篩選膠囊 + 切換開關列 -->
+            <div class="cyber-panel rounded-2xl p-3.5 sm:p-4 space-y-3.5">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+                    <!-- 成員膠囊 -->
+                    <div id="memberFilterRow" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
                         <!-- JS 動態生成 -->
                     </div>
-                </div>
 
-                <!-- 切換開關 -->
-                <div class="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-white/10">
-                    <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-                        <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none">
-                            <input type="checkbox" id="toggleHidePrivate" onchange="renderSchedule()" class="w-4 h-4 rounded bg-slate-800 border-slate-600 text-fuchsia-500 focus:ring-fuchsia-500">
-                            <span>隱藏「非公開」</span>
+                    <!-- 右側開關與匯出按鈕 -->
+                    <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-2 lg:pt-0 border-t lg:border-t-0 border-white/10 shrink-0">
+                        <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" id="toggleUpcomingOnly" checked onchange="renderSchedule()" class="sr-only">
+                            <span class="cyber-switch"></span>
+                            <span class="text-xs font-semibold text-slate-300">只看未來活動</span>
                         </label>
-                        <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none">
-                            <input type="checkbox" id="toggleHideReplay" onchange="renderSchedule()" class="w-4 h-4 rounded bg-slate-800 border-slate-600 text-cyan-500 focus:ring-cyan-500">
-                            <span>隱藏「重播」</span>
+
+                        <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" id="toggleHidePrivateReplay" onchange="renderSchedule()" class="sr-only">
+                            <span class="cyber-switch"></span>
+                            <span class="text-xs font-semibold text-slate-300">隱藏非公開/重播</span>
                         </label>
-                        <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none">
-                            <input type="checkbox" id="toggleUpcomingOnly" onchange="renderSchedule()" class="w-4 h-4 rounded bg-slate-800 border-slate-600 text-purple-500 focus:ring-purple-500">
-                            <span>只看未來活動</span>
-                        </label>
+
+                        <button onclick="exportFilteredICS()" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-slate-200 transition cursor-pointer">
+                            ↓ 匯出全部 .ics
+                        </button>
                     </div>
-                    <span id="eventCountLabel" class="text-xs text-slate-400">顯示 0 項行程</span>
                 </div>
             </div>
 
-            <!-- 行程時間軸 -->
-            <div id="timelineContainer" class="space-y-6"></div>
+            <!-- 門票網格 (桌面 2 欄 / 手機 1 欄) -->
+            <div id="ticketGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- JS 動態渲染電子演唱會門票卡片 -->
+            </div>
 
-            <!-- 下方延伸區塊：常駐 / 上映中、Coming Soon、Coming But Not Soon -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-                <div class="glass-card rounded-2xl p-4 space-y-3">
-                    <h3 class="text-sm font-bold text-cyan-300 flex items-center gap-2">
-                        <span>🎬</span> 常駐 / 上映中
-                    </h3>
-                    <ul id="ongoingList" class="space-y-2 text-xs sm:text-sm text-slate-300"></ul>
+            <!-- 下方常駐節目與即將推出區塊 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                <!-- 上映中 / 常駐節目 -->
+                <div class="cyber-panel rounded-2xl p-4 sm:p-5 space-y-3.5">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+                        <h2 class="text-sm font-extrabold tracking-wide text-lime-300 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-lime-400"></span>
+                            上映中 / 常駐節目 (ONGOING)
+                        </h2>
+                        <span id="ongoingCount" class="text-[11px] font-mono text-slate-400">0</span>
+                    </div>
+                    <ul id="ongoingList" class="space-y-2 text-xs sm:text-sm"></ul>
                 </div>
 
-                <div class="glass-card rounded-2xl p-4 space-y-3">
-                    <h3 class="text-sm font-bold text-fuchsia-300 flex items-center gap-2">
-                        <span>✨</span> Coming Soon
-                    </h3>
-                    <ul id="comingSoonList" class="space-y-2 text-xs sm:text-sm text-slate-300"></ul>
-                </div>
-
-                <div class="glass-card rounded-2xl p-4 space-y-3">
-                    <h3 class="text-sm font-bold text-purple-300 flex items-center gap-2">
-                        <span>🔮</span> Coming But Not Soon
-                    </h3>
-                    <ul id="comingLaterList" class="space-y-2 text-xs sm:text-sm text-slate-300"></ul>
+                <!-- 即將推出 -->
+                <div class="cyber-panel rounded-2xl p-4 sm:p-5 space-y-3.5">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+                        <h2 class="text-sm font-extrabold tracking-wide text-fuchsia-300 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-fuchsia-400"></span>
+                            即將推出 (COMING SOON)
+                        </h2>
+                        <span id="comingCount" class="text-[11px] font-mono text-slate-400">0</span>
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="text-[11px] font-bold text-cyan-300 uppercase tracking-wider mb-1.5">Coming Soon</div>
+                            <ul id="comingSoonList" class="space-y-2 text-xs sm:text-sm"></ul>
+                        </div>
+                        <div class="pt-2 border-t border-white/10">
+                            <div class="text-[11px] font-bold text-purple-300 uppercase tracking-wider mb-1.5">Coming But Not Soon</div>
+                            <ul id="comingLaterList" class="space-y-2 text-xs sm:text-sm"></ul>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== 分頁二：最新新聞 ==================== -->
+        <!-- ==================== 分頁二：新聞 ==================== -->
         <section id="tab-news" class="tab-panel hidden space-y-5">
-            <div class="glass-card rounded-2xl p-4 space-y-3">
+            <div class="cyber-panel rounded-2xl p-4 space-y-3.5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                        <h2 class="text-base font-bold text-white">📰 COLLAR 香港娛樂新聞</h2>
-                        <p class="text-xs text-slate-400">透過公開代理即時抓取 Google News 香港繁體中文 RSS</p>
+                        <h2 class="text-base font-extrabold text-white tracking-wide">COLLAR 香港娛樂新聞</h2>
+                        <p class="text-xs text-slate-400">即時抓取 Google News 香港繁體中文 RSS（雙代理備援）</p>
                     </div>
-                    <button onclick="fetchNews(currentNewsMember)" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/10 transition cursor-pointer">
+                    <button onclick="fetchNews(currentNewsMember)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-slate-200 transition cursor-pointer">
                         🔄 重新整理
                     </button>
                 </div>
-                <div id="newsMemberFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+                <div id="newsMemberRow" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
             </div>
 
-            <div id="newsContainer" class="space-y-3"></div>
+            <div id="newsList" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
 
-            <!-- 官方與常用媒體直達按鈕 -->
-            <div class="glass-card rounded-2xl p-4 space-y-3">
-                <h3 class="text-sm font-bold text-slate-200 flex items-center gap-2">
-                    <span>🔗</span> 官方頻道與討論區直達
-                </h3>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <a href="https://www.youtube.com/@COLLAR.official" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-white/10 transition">
-                        <span class="text-2xl">▶️</span>
-                        <div>
-                            <div class="text-sm font-bold text-white">COLLAR 官方 YouTube</div>
-                            <div class="text-[11px] text-slate-400">官方 MV、團綜與幕後</div>
+            <!-- 官方頻道與討論區直達 -->
+            <div class="cyber-panel rounded-2xl p-4 sm:p-5 space-y-3">
+                <h3 class="text-xs font-cyber tracking-widest text-slate-400 uppercase">QUICK LAUNCH // 官方與討論區</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <a href="https://www.youtube.com/@COLLAR.official" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-xl bg-[#0d0d16] hover:bg-[#151524] border border-white/10 hover:border-fuchsia-500/40 transition group">
+                        <div class="flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-lg bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 font-bold">▶</span>
+                            <div>
+                                <div class="text-sm font-bold text-white group-hover:text-fuchsia-300 transition">COLLAR 官方 YouTube 頻道</div>
+                                <div class="text-[11px] text-slate-400">官方 MV、團綜、Live 演出與幕後花絮</div>
+                            </div>
                         </div>
+                        <span class="text-slate-500 group-hover:text-fuchsia-300">↗</span>
                     </a>
-                    <a href="https://www.youtube.com/@MakerVilleOfficial" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-white/10 transition">
-                        <span class="text-2xl">📺</span>
-                        <div>
-                            <div class="text-sm font-bold text-white">MakerVille YouTube</div>
-                            <div class="text-[11px] text-slate-400">官方劇集、綜藝與活動精華</div>
+                    <a href="https://lihkg.com/category/21?search=COLLAR" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-xl bg-[#0d0d16] hover:bg-[#151524] border border-white/10 hover:border-cyan-500/40 transition group">
+                        <div class="flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-lg bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-300 font-bold">#</span>
+                            <div>
+                                <div class="text-sm font-bold text-white group-hover:text-cyan-300 transition">連登音樂台搜尋 COLLAR</div>
+                                <div class="text-[11px] text-slate-400">即時查看最新期數討論帖與置頂行程</div>
+                            </div>
                         </div>
-                    </a>
-                    <a href="https://lihkg.com/category/21?search=COLLAR" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-white/10 transition">
-                        <span class="text-2xl">💬</span>
-                        <div>
-                            <div class="text-sm font-bold text-white">連登音樂台搜尋 COLLAR</div>
-                            <div class="text-[11px] text-slate-400">即時尋找最新討論帖</div>
-                        </div>
+                        <span class="text-slate-500 group-hover:text-cyan-300">↗</span>
                     </a>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== 分頁三：更新行程（進階／自填 API Key） ==================== -->
-        <section id="tab-sync" class="tab-panel hidden space-y-5">
-            <!-- 說明橫幅 -->
-            <div class="glass-card rounded-2xl p-4 border-l-4 border-l-cyan-400 space-y-1.5">
-                <h2 class="text-sm sm:text-base font-bold text-white">ℹ️ 免 Key 自動更新與本機手動解析說明</h2>
-                <p class="text-xs text-slate-300 leading-relaxed">
-                    一般瀏覽時，本 App 會自動讀取 GitHub Actions 產生的 <code class="text-cyan-300 bg-slate-900 px-1.5 py-0.5 rounded">schedule.json</code>，<strong>完全不需要 API Key</strong>。
-                    此頁面供你在連登剛有新消息、或身為站長想手動整理時，貼上置頂帖全文即時在本機解析，並可匯出標準 <code class="text-fuchsia-300 bg-slate-900 px-1.5 py-0.5 rounded">schedule.json</code> 上傳至 GitHub。
-                </p>
+        <!-- ==================== 分頁三：工具 / 更新行程 ==================== -->
+        <section id="tab-tools" class="tab-panel hidden space-y-5">
+            <!-- 說明與重設 -->
+            <div class="cyber-panel rounded-2xl p-4 sm:p-5 border-l-4 border-l-fuchsia-500 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <h2 class="text-sm sm:text-base font-extrabold text-white">⚡ 連登置頂帖解析與 JSON 工具</h2>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        平時開啟網頁會自動同步 GitHub Actions 產生的 <code class="text-fuchsia-300">schedule.json</code>。你也可以在此貼上最新連登置頂帖，即時在本機測試解析或匯出 <code class="text-cyan-300">schedule.json</code>。
+                    </p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="exportScheduleJSON()" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-bold transition cursor-pointer">
+                        💾 匯出 schedule.json
+                    </button>
+                    <button onclick="reloadCloudSchedule(true)" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 text-xs font-bold transition cursor-pointer">
+                        🔄 重設為雲端 / 內建資料
+                    </button>
+                </div>
             </div>
 
-            <!-- 使用者自填 Gemini API Key 區塊 -->
-            <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
+            <!-- 使用者自填 Gemini API Key -->
+            <div class="cyber-panel rounded-2xl p-4 sm:p-5 space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <h3 class="text-sm font-bold text-white flex items-center gap-2">
-                        <span>🔑</span> 我的 Google AI Studio API Key（選填）
-                    </h3>
-                    <span class="text-[11px] text-slate-400">僅儲存在你的瀏覽器 LocalStorage，不會上傳至任何伺服器</span>
+                    <h3 class="text-sm font-bold text-white">🔑 自訂 Google AI Studio Gemini API Key（選填）</h3>
+                    <span class="text-[11px] text-slate-400">僅儲存在本機瀏覽器 LocalStorage，不會上傳至任何伺服器</span>
                 </div>
                 <div class="flex flex-col sm:flex-row gap-2">
                     <div class="relative flex-1">
-                        <input type="password" id="userApiKeyInput" placeholder="貼上你的 Gemini API Key (AIza...)" class="w-full rounded-xl bg-slate-900 border border-white/15 pl-3.5 pr-16 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-fuchsia-500 font-mono">
-                        <button type="button" onclick="toggleApiKeyVisibility()" id="toggleKeyBtn" class="absolute right-2 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 transition cursor-pointer">
+                        <input type="password" id="userApiKeyInput" placeholder="輸入你的 Gemini API Key (AIza...)" class="w-full rounded-xl bg-[#0a0a12] border border-white/15 pl-3.5 pr-16 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-fuchsia-500 font-mono">
+                        <button type="button" onclick="toggleApiKeyVisibility()" id="toggleKeyBtn" class="absolute right-2 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-xs text-slate-300 cursor-pointer">
                             顯示
                         </button>
                     </div>
                     <div class="flex items-center gap-2 shrink-0">
-                        <button type="button" onclick="saveUserApiKey()" class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition cursor-pointer">
+                        <button type="button" onclick="saveUserApiKey()" class="px-4 py-2.5 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 text-white text-xs font-bold transition cursor-pointer">
                             儲存 Key
                         </button>
-                        <button type="button" onclick="clearUserApiKey()" class="px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs font-bold transition cursor-pointer">
+                        <button type="button" onclick="clearUserApiKey()" class="px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300 text-xs font-bold transition cursor-pointer">
                             清除 Key
                         </button>
                     </div>
                 </div>
             </div>
 
-            <!-- 貼上連登置頂帖與解析按鈕 -->
-            <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+            <!-- 貼上連登置頂帖區塊 -->
+            <div class="cyber-panel rounded-2xl p-4 sm:p-5 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
-                        <span>⚡</span> 貼上連登《COLLAR討論區》置頂帖全文
-                    </h3>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <button onclick="loadSampleRawText()" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-white/10 transition cursor-pointer">
-                            載入 (1360) 範例
-                        </button>
-                        <button onclick="exportScheduleJSON()" class="text-xs px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 font-semibold transition cursor-pointer">
-                            💾 匯出 schedule.json
-                        </button>
-                    </div>
+                    <h3 class="text-sm font-bold text-white">📋 貼上連登《COLLAR討論區》置頂帖全文</h3>
+                    <button onclick="loadSampleRawText()" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 text-xs text-slate-300 transition cursor-pointer">
+                        載入 (1360) 範例文字
+                    </button>
                 </div>
 
-                <textarea id="lihkgInput" rows="10" placeholder="在此貼上連登置頂帖的行程文字..." class="w-full rounded-xl bg-slate-900/90 border border-white/15 p-3.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 font-mono leading-relaxed"></textarea>
+                <textarea id="lihkgInput" rows="10" placeholder="在此貼上連登置頂帖文字..." class="w-full rounded-xl bg-[#0a0a12] border border-white/15 p-3.5 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400 font-mono leading-relaxed"></textarea>
 
-                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-                    <span id="parserStatus" class="text-xs text-slate-400">解析結果會即時套用到「行程表」並暫存於本機</span>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <span id="parserStatus" class="text-xs text-slate-400">支援免 Key 規則解析或使用自己的 Gemini API Key 智能解析</span>
                     <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
-                        <button id="regexParseBtn" onclick="runRegexParse()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/30 font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
-                            <span>⚙️</span> 免 Key 快速規則解析
+                        <button onclick="runRegexParse()" class="px-4 py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-200 text-xs sm:text-sm font-bold transition cursor-pointer">
+                            ⚙️ 免 Key 內建規則解析並更新
                         </button>
-                        <button id="aiParseBtn" onclick="runGeminiParse()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 via-fuchsia-600 to-cyan-600 hover:from-purple-500 hover:to-cyan-500 text-white font-bold text-sm shadow-lg shadow-fuchsia-600/25 transition flex items-center justify-center gap-2 cursor-pointer">
-                            <span>✨</span> 使用我的 Gemini API Key 智能解析
+                        <button id="aiParseBtn" onclick="runGeminiParse()" class="px-4 py-2.5 rounded-xl btn-gcal-neon text-xs sm:text-sm font-bold cursor-pointer">
+                            ✨ 使用 Gemini AI 智能解析 (gemini-2.5-flash)
                         </button>
                     </div>
                 </div>
@@ -322,27 +481,41 @@
         </section>
     </main>
 
-    <!-- ==================== 手機底部導覽列 ==================== -->
-    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-slate-950/92 backdrop-blur-xl border-t border-white/10 px-2 py-2">
-        <div class="grid grid-cols-3 gap-1 max-w-md mx-auto">
-            <button onclick="switchTab('schedule')" data-tab-btn="schedule" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-xs font-semibold transition">
-                <span class="text-lg mb-0.5">📅</span>
+    <!-- ==================== 頁尾非官方聲明 ==================== -->
+    <footer class="max-w-6xl w-full mx-auto px-4 pt-10 pb-4 text-center space-y-1">
+        <p class="text-xs text-slate-400 font-medium">
+            非官方粉絲維護工具 · 僅供行程參考 · 與 MakerVille 無關
+        </p>
+        <p id="footerSourceInfo" class="text-[11px] text-slate-500">
+            資料來源：連登音樂台《COLLAR討論區》 · 所有時間均為香港時間 (HKT)
+        </p>
+    </footer>
+
+    <!-- ==================== 手機底部 4 項導覽列 (< 768px) ==================== -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0a0a12]/95 backdrop-blur-xl border-t border-white/10 px-2 py-2">
+        <div class="grid grid-cols-4 gap-1 max-w-md mx-auto">
+            <button onclick="switchTab('schedule')" data-tab-btn="schedule" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition">
+                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                 <span>行程表</span>
             </button>
-            <button onclick="switchTab('news')" data-tab-btn="news" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-xs font-semibold transition">
-                <span class="text-lg mb-0.5">📰</span>
-                <span>最新新聞</span>
+            <button onclick="switchTab('news')" data-tab-btn="news" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition">
+                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+                <span>新聞</span>
             </button>
-            <button onclick="switchTab('sync')" data-tab-btn="sync" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-xs font-semibold transition">
-                <span class="text-lg mb-0.5">⚡</span>
-                <span>更新行程</span>
+            <button onclick="switchTab('tools')" data-tab-btn="tools" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition">
+                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                <span>工具</span>
             </button>
+            <a id="mobileForumLink" href="https://lih.kg/GdfhMgX" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold text-slate-400 hover:text-cyan-300 transition">
+                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span>討論區</span>
+            </a>
         </div>
     </nav>
 
-    <!-- ==================== Toast 提示框 ==================== -->
+    <!-- ==================== Toast 提示 ==================== -->
     <div id="toast" class="fixed bottom-20 md:bottom-6 right-4 left-4 md:left-auto z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 flex justify-center md:justify-end">
-        <div class="px-4 py-2.5 rounded-xl bg-slate-900 border border-fuchsia-500/40 text-sm font-medium text-white shadow-xl shadow-black/50">
+        <div class="px-4 py-2.5 rounded-xl bg-[#141422] border border-fuchsia-500/50 text-xs sm:text-sm font-semibold text-white shadow-xl shadow-black/60">
             <span id="toastText"></span>
         </div>
     </div>
@@ -350,21 +523,52 @@
     <!-- ==================== 應用程式邏輯 ==================== -->
     <script>
         // ------------------------------------------------------------
-        // 1. 常數、成員代表色與內建連登 (1360) 預設資料
+        // 1. 成員配色與內建連登 (1360) 預設資料
         // ------------------------------------------------------------
-        const LOCAL_SCHEDULE_KEY = 'collar_custom_schedule_v2';
+        const LOCAL_SCHEDULE_KEY = 'collar_schedule_v25_local';
         const USER_API_KEY_STORAGE = 'collar_user_gemini_api_key';
 
-        const MEMBERS_CONFIG = [
-            { id: 'ALL_FILTER', label: '全部', bg: 'bg-slate-800', activeBg: 'bg-gradient-to-r from-purple-600 to-fuchsia-600', badge: 'bg-slate-700 text-slate-200' },
-            { id: 'All', label: 'All', bg: 'bg-fuchsia-500/15', activeBg: 'bg-fuchsia-600', badge: 'bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/30' },
-            { id: 'Marf', label: 'Marf', bg: 'bg-purple-500/15', activeBg: 'bg-purple-600', badge: 'bg-purple-500/20 text-purple-300 border border-purple-500/30' },
-            { id: 'Gao', label: 'Gao', bg: 'bg-amber-500/15', activeBg: 'bg-amber-600', badge: 'bg-amber-500/20 text-amber-300 border border-amber-500/30' },
-            { id: 'Day', label: 'Day', bg: 'bg-pink-500/15', activeBg: 'bg-pink-600', badge: 'bg-pink-500/20 text-pink-300 border border-pink-500/30' },
-            { id: 'Candy', label: 'Candy', bg: 'bg-sky-500/15', activeBg: 'bg-sky-600', badge: 'bg-sky-500/20 text-sky-300 border border-sky-500/30' },
-            { id: 'Winka', label: 'Winka', bg: 'bg-rose-500/15', activeBg: 'bg-rose-600', badge: 'bg-rose-500/20 text-rose-300 border border-rose-500/30' },
-            { id: 'Ivy', label: 'Ivy', bg: 'bg-emerald-500/15', activeBg: 'bg-emerald-600', badge: 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' },
-            { id: 'Sumling', label: 'Sumling', bg: 'bg-indigo-500/15', activeBg: 'bg-indigo-600', badge: 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30' }
+        const MEMBER_PILLS = [
+            {
+                id: 'ALL', label: 'ALL',
+                idle: 'bg-[#141422] text-slate-300 border-white/15 hover:border-lime-300/60',
+                active: 'bg-[#ccff00] text-[#07070c] border-[#ccff00] shadow-[0_0_16px_rgba(204,255,0,0.55)] font-extrabold'
+            },
+            {
+                id: 'Marf', label: 'Marf',
+                idle: 'bg-[#141422] text-violet-200 border-violet-500/35 hover:border-violet-400',
+                active: 'bg-violet-500/25 text-white border-violet-400 shadow-[0_0_14px_rgba(139,92,246,0.55)]'
+            },
+            {
+                id: 'Gao', label: 'Gao',
+                idle: 'bg-[#141422] text-amber-200 border-amber-500/35 hover:border-amber-400',
+                active: 'bg-amber-500/25 text-white border-amber-400 shadow-[0_0_14px_rgba(245,158,11,0.55)]'
+            },
+            {
+                id: 'Day', label: 'Day',
+                idle: 'bg-[#141422] text-emerald-200 border-emerald-500/35 hover:border-emerald-400',
+                active: 'bg-emerald-500/25 text-white border-emerald-400 shadow-[0_0_14px_rgba(16,185,129,0.55)]'
+            },
+            {
+                id: 'Candy', label: 'Candy',
+                idle: 'bg-[#141422] text-rose-200 border-rose-500/35 hover:border-rose-400',
+                active: 'bg-rose-500/25 text-white border-rose-400 shadow-[0_0_14px_rgba(244,63,94,0.55)]'
+            },
+            {
+                id: 'Winka', label: 'Winka',
+                idle: 'bg-[#141422] text-cyan-200 border-cyan-500/35 hover:border-cyan-400',
+                active: 'bg-cyan-500/25 text-white border-cyan-400 shadow-[0_0_14px_rgba(6,182,212,0.55)]'
+            },
+            {
+                id: 'Ivy', label: 'Ivy',
+                idle: 'bg-[#141422] text-teal-200 border-teal-500/35 hover:border-teal-400',
+                active: 'bg-teal-500/25 text-white border-teal-400 shadow-[0_0_14px_rgba(20,184,166,0.55)]'
+            },
+            {
+                id: 'Sumling', label: 'Sumling',
+                idle: 'bg-[#141422] text-fuchsia-200 border-fuchsia-500/35 hover:border-fuchsia-400',
+                active: 'bg-fuchsia-500/25 text-white border-fuchsia-400 shadow-[0_0_14px_rgba(217,70,239,0.55)]'
+            }
         ];
 
         const BUILTIN_DATA = {
@@ -373,28 +577,28 @@
             thread_title: 'COLLAR討論區 (1360) Marf叱咤樂壇及咖啡巡禮簽名會！Day配音《憤怒鳥大電影3》首映禮！',
             thread_url: 'https://lih.kg/GdfhMgX',
             events: [
-                { title: '《憤怒鳥大電影3》見面場 (映前)', date: '2026-12-27', start_time: '14:15', end_time: '16:15', all_day: false, location: '新城市廣場', members: ['Day'], is_private: false, is_replay: false, notes: '14:15/14:30' },
+                { title: '《憤怒鳥大電影3》見面場', date: '2026-12-27', start_time: '14:15', end_time: '16:15', all_day: false, location: '新城市廣場', members: ['Day'], is_private: false, is_replay: false, notes: '場次時間 14:15/14:30 · 映前' },
                 { title: '《憤怒鳥大電影3》首映禮活動', date: '2026-12-27', start_time: '15:00', end_time: '17:00', all_day: false, location: '新城市廣場', members: ['Day'], is_private: false, is_replay: false, notes: '' },
                 { title: '《dear diary》簽碟活動', date: '2026-12-27', start_time: '15:00', end_time: '17:00', all_day: false, location: '菲來啡去 FILM COFFEE HK', members: ['Winka'], is_private: false, is_replay: false, notes: '' },
-                { title: '《憤怒鳥大電影3》見面場 FC場', date: '2026-12-27', start_time: '16:40', end_time: '18:40', all_day: false, location: '新城市廣場', members: ['Day'], is_private: true, is_replay: false, notes: '' },
-                { title: '《憤怒鳥大電影3》見面場 (映前)', date: '2026-12-27', start_time: '18:30', end_time: '20:30', all_day: false, location: '又一城', members: ['Day'], is_private: false, is_replay: false, notes: '' },
+                { title: '《憤怒鳥大電影3》見面場', date: '2026-12-27', start_time: '16:40', end_time: '18:40', all_day: false, location: '新城市廣場', members: ['Day'], is_private: true, is_replay: false, notes: 'FC場' },
+                { title: '《憤怒鳥大電影3》見面場', date: '2026-12-27', start_time: '18:30', end_time: '20:30', all_day: false, location: '又一城', members: ['Day'], is_private: false, is_replay: false, notes: '映前' },
                 { title: '第48屆十大中文金曲 獎項揭曉', date: '2026-12-28', start_time: '12:30', end_time: '14:30', all_day: false, location: '香港電台', members: ['Ivy'], is_private: false, is_replay: false, notes: '' },
-                { title: 'Lyman舞士道 EP5', date: '2026-12-30', start_time: '11:30', end_time: '12:30', all_day: false, location: '', members: ['Gao'], is_private: false, is_replay: true, notes: '' },
-                { title: '第44屆香港電影金像奬', date: '2027-01-01', start_time: '12:30', end_time: '15:30', all_day: false, location: '', members: ['Marf', 'Sumling'], is_private: false, is_replay: true, notes: '' },
+                { title: 'Lyman舞士道 EP5', date: '2026-12-30', start_time: '11:30', end_time: '13:30', all_day: false, location: '', members: ['Gao'], is_private: false, is_replay: true, notes: '' },
+                { title: '第44屆香港電影金像奬', date: '2027-01-01', start_time: '12:30', end_time: '14:30', all_day: false, location: '', members: ['Marf', 'Sumling'], is_private: false, is_replay: true, notes: '' },
                 { title: '2026年度叱咤樂壇流行榜頒獎典禮', date: '2027-01-01', start_time: '19:00', end_time: '23:00', all_day: false, location: '亞博Arena', members: ['All'], is_private: false, is_replay: false, notes: '' },
-                { title: 'ChillClub錄影', date: '2027-01-05', start_time: '17:30', end_time: '20:30', all_day: false, location: '', members: ['Marf', 'Winka'], is_private: true, is_replay: false, notes: '' },
-                { title: 'Happy Gao Day', date: '2027-01-07', start_time: '', end_time: '', all_day: true, location: '', members: ['Gao'], is_private: false, is_replay: false, notes: '🎂 生日快樂' },
+                { title: 'ChillClub錄影', date: '2027-01-05', start_time: '17:30', end_time: '19:30', all_day: false, location: '', members: ['Marf', 'Winka'], is_private: true, is_replay: false, notes: '' },
+                { title: 'Happy Gao Day', date: '2027-01-07', start_time: '', end_time: '', all_day: true, location: '', members: ['Gao'], is_private: false, is_replay: false, notes: '' },
                 { title: '第20屆亞洲電影大獎記者招待會', date: '2027-01-08', start_time: '14:00', end_time: '16:00', all_day: false, location: '', members: ['Marf'], is_private: true, is_replay: false, notes: '' },
                 { title: '戴穎話呢日攪5周年活動', date: '2027-01-09', start_time: '', end_time: '', all_day: true, location: '', members: ['All'], is_private: false, is_replay: false, notes: '' },
-                { title: 'COLLAR 5th anniversary', date: '2027-01-12', start_time: '', end_time: '', all_day: true, location: '', members: ['All'], is_private: false, is_replay: false, notes: '🎉 成團5周年' },
-                { title: '《金秘書為何那樣》', date: '2027-01-25', start_time: '21:30', end_time: '22:30', all_day: false, location: '', members: ['Ivy'], is_private: false, is_replay: false, notes: '時間待定?' },
-                { title: '仁愛堂慈善籃球賽2027', date: '2027-01-26', start_time: '19:00', end_time: '21:30', all_day: false, location: '伊館', members: ['Candy', 'All'], is_private: false, is_replay: false, notes: '' }
+                { title: 'COLLAR 5th anniversary', date: '2027-01-12', start_time: '', end_time: '', all_day: true, location: '', members: ['All'], is_private: false, is_replay: false, notes: '' },
+                { title: '《金秘書為何那樣》', date: '2027-01-25', start_time: '21:30', end_time: '22:30', all_day: false, location: '', members: ['Ivy'], is_private: false, is_replay: false, notes: '起 · 時間待定' },
+                { title: '仁愛堂慈善籃球賽2027', date: '2027-01-26', start_time: '19:00', end_time: '21:00', all_day: false, location: '伊館', members: ['Candy', 'All'], is_private: false, is_replay: false, notes: '' }
             ],
             ongoing: [
-                { title: '電影《憤怒鳥大電影3》上映中', members: ['Day'], note: '戲院上映中' },
-                { title: '電影《魔法師的秘密王國》上映中', members: ['Candy'], note: '戲院上映中' },
-                { title: 'COLLAR以為去度假', members: ['All'], note: 'Every Sat 15:00 重播' },
-                { title: '公司逼我打籃球', members: ['Candy'], note: 'Every Sun 13:00 重播' }
+                { title: '電影《憤怒鳥大電影3》上映中', members: ['Day'], note: '' },
+                { title: '電影《魔法師的秘密王國》上映中', members: ['Candy'], note: '' },
+                { title: 'Every Sat 15:00 COLLAR以為去度假', members: ['All'], note: '重播' },
+                { title: 'Every Sun 13:00 公司逼我打籃球', members: ['Candy'], note: '重播' }
             ],
             coming_soon: [
                 { title: 'RTHK2 音樂說', members: ['Marf'], note: '', tier: 'soon' },
@@ -403,7 +607,7 @@
                 { title: 'Gao YouTube《港出好味道》Vlog', members: ['Gao'], note: '', tier: 'soon' },
                 { title: '港超聯 至尊沙田vs大埔', members: ['Gao', 'Candy'], note: '沙田運動場', tier: 'soon' },
                 { title: '澳門拍攝項目', members: ['All'], note: '', tier: 'soon' },
-                { title: '2027 Apr 原創劇《心跳日記》', members: ['Candy'], note: '2027年4月', tier: 'later' },
+                { title: '2027 Apr 原創劇《心跳日記》', members: ['Candy'], note: '', tier: 'later' },
                 { title: '第十四屆微電影「創+作」支援計劃（音樂篇）作品', members: ['Winka'], note: '', tier: 'later' },
                 { title: '電影《慾望寄生》', members: ['Day', 'Sumling'], note: '', tier: 'later' },
                 { title: '綜藝《Dance X Crew: Asia Stage》', members: ['Gao'], note: '', tier: 'later' },
@@ -455,86 +659,108 @@ Coming but not soon:
 
         // 應用程式狀態
         let scheduleData = JSON.parse(JSON.stringify(BUILTIN_DATA));
-        let activeMemberFilter = 'ALL_FILTER';
-        let currentFilteredEvents = [];
+        let activeMember = 'ALL';
+        let filteredEvents = [];
         let currentNewsMember = 'COLLAR';
         let newsLoadedOnce = false;
-        let countdownInterval = null;
 
         // ------------------------------------------------------------
-        // 2. 載入雲端 schedule.json 與 LocalStorage 管理
+        // 2. 載入雲端 schedule.json / 本機暫存 / 內建預設
         // ------------------------------------------------------------
         async function initScheduleData() {
-            // 先檢查本機是否有使用者手動解析的行程
-            const localSaved = localStorage.getItem(LOCAL_SCHEDULE_KEY);
-            if (localSaved) {
+            const saved = localStorage.getItem(LOCAL_SCHEDULE_KEY);
+            if (saved) {
                 try {
-                    const parsedLocal = JSON.parse(localSaved);
-                    if (parsedLocal && Array.isArray(parsedLocal.events) && parsedLocal.events.length > 0) {
-                        applyScheduleData(parsedLocal, '本機自訂行程');
+                    const parsed = JSON.parse(saved);
+                    if (parsed && Array.isArray(parsed.events) && parsed.events.length > 0) {
+                        applyScheduleData(parsed, `本機自訂 (${parsed.issue || '自訂'})`);
                         return;
                     }
-                } catch (e) {
-                    console.warn('讀取本機行程失敗', e);
-                }
+                } catch (e) { console.warn('本機資料損毀，改讀雲端'); }
             }
             await reloadCloudSchedule(false);
         }
 
         async function reloadCloudSchedule(clearLocal = false) {
-            if (clearLocal) {
-                localStorage.removeItem(LOCAL_SCHEDULE_KEY);
-            }
+            if (clearLocal) localStorage.removeItem(LOCAL_SCHEDULE_KEY);
             try {
                 const res = await fetch(`./schedule.json?t=${Date.now()}`);
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 const remote = await res.json();
                 if (remote && Array.isArray(remote.events) && remote.events.length > 0) {
-                    applyScheduleData(remote, '雲端 schedule.json');
+                    applyScheduleData(remote, `已同步連登 (${remote.issue || '最新'})`);
                     if (clearLocal) showToast('已同步最新雲端 schedule.json');
                     return;
                 }
-                throw new Error('Invalid schedule.json');
+                throw new Error('Empty schedule.json');
             } catch (err) {
-                applyScheduleData(JSON.parse(JSON.stringify(BUILTIN_DATA)), '內建 (1360) 行程');
-                if (clearLocal) showToast('未找到遠端 schedule.json，已重設為內建 (1360) 行程');
+                applyScheduleData(JSON.parse(JSON.stringify(BUILTIN_DATA)), '內建連登 (1360)');
+                if (clearLocal) showToast('未偵測到遠端 schedule.json，已重設為內建 (1360)');
             }
         }
 
-        function applyScheduleData(data, sourceLabel) {
+        function applyScheduleData(data, statusText) {
             scheduleData = data;
-            // 更新頂部狀態列
-            const badge = document.getElementById('dataSourceBadge');
-            badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> ${escapeHtml(sourceLabel)}`;
 
-            const updatedStr = data.updated_at ? formatHKTDateTime(data.updated_at) : '--';
-            document.getElementById('lastUpdatedLabel').textContent = `最後更新：${updatedStr}`;
-            document.getElementById('issueBadge').textContent = data.issue ? `連登 (${data.issue})` : 'COLLAR 行程';
-            document.getElementById('threadTitleLabel').textContent = data.thread_title || 'COLLAR 討論區';
-            document.getElementById('threadLinkBtn').href = data.thread_url || 'https://lihkg.com/category/21?search=COLLAR';
+            // 更新頂部狀態與連登連結
+            document.getElementById('syncStatusPill').innerHTML =
+                `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> ${escapeHtml(statusText)}`;
+            document.getElementById('lastUpdatedLabel').textContent =
+                `更新：${data.updated_at ? formatHKTDateTime(data.updated_at) : '--'}`;
 
+            const forumUrl = data.thread_url || 'https://lih.kg/GdfhMgX';
+            document.getElementById('headerForumLink').href = forumUrl;
+            document.getElementById('mobileForumLink').href = forumUrl;
+            document.getElementById('footerSourceInfo').textContent =
+                `資料來源：連登音樂台《COLLAR討論區 (${data.issue || 1360})》 · 所有時間均為香港時間 (HKT)`;
+
+            updateMarquee();
             renderSchedule();
-            startCountdown();
         }
 
         // ------------------------------------------------------------
-        // 3. 分頁切換
+        // 3. 霓虹跑馬燈動態內容
+        // ------------------------------------------------------------
+        function updateMarquee() {
+            const todayISO = getHKTTodayISO();
+            const upcoming = (scheduleData.events || [])
+                .filter(ev => ev.date >= todayISO)
+                .sort((a, b) => (a.date + (a.start_time || '23:59')).localeCompare(b.date + (b.start_time || '23:59')));
+
+            const nextEv = upcoming[0] || (scheduleData.events || [])[0];
+            const issueStr = `連登討論區 (${scheduleData.issue || 1360})`;
+
+            let nextStr = '暫無即將到來的定時活動';
+            if (nextEv) {
+                const dt = `${formatShortDate(nextEv.date)} ${nextEv.all_day ? '全天' : (nextEv.start_time || '')}`.trim();
+                const mem = (nextEv.members && nextEv.members.length) ? `(${nextEv.members.join(', ')})` : '';
+                const loc = nextEv.location ? `@ ${nextEv.location}` : '';
+                const cd = getCountdownInfo(nextEv.date).text;
+                nextStr = `NEXT: ${dt} ${nextEv.title} ${mem} ${loc} · ${cd}`;
+            }
+
+            const chunk = `<span class="px-8 inline-flex items-center gap-3"><span class="text-fuchsia-400">✦</span><span>${escapeHtml(issueStr)}</span><span class="text-fuchsia-500">·</span><span class="text-white">${escapeHtml(nextStr)}</span></span>`;
+            document.getElementById('marqueeTrack').innerHTML = chunk.repeat(4);
+        }
+
+        // ------------------------------------------------------------
+        // 4. 分頁切換
         // ------------------------------------------------------------
         function switchTab(tabName) {
-            document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
-            const target = document.getElementById(`tab-${tabName}`);
-            if (target) target.classList.remove('hidden');
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            const panel = document.getElementById(`tab-${tabName}`);
+            if (panel) panel.classList.remove('hidden');
 
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 btn.className = btn.dataset.tabBtn === tabName
-                    ? 'nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 bg-gradient-to-r from-purple-600/85 to-fuchsia-600/85 text-white shadow-md cursor-pointer'
-                    : 'nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 text-slate-400 hover:text-white hover:bg-white/5 cursor-pointer';
+                    ? 'nav-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-fuchsia-600/30 text-white border border-fuchsia-400/60 shadow-[0_0_12px_rgba(217,70,239,0.3)]'
+                    : 'nav-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-slate-400 hover:text-white hover:bg-white/5 border border-transparent';
             });
 
             document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
                 btn.className = btn.dataset.tabBtn === tabName
-                    ? 'nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-xs font-bold transition text-fuchsia-300 bg-fuchsia-500/15'
-                    : 'nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-xs font-medium transition text-slate-400 hover:text-slate-200';
+                    ? 'nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition text-fuchsia-300 bg-fuchsia-500/15'
+                    : 'nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition text-slate-400 hover:text-slate-200';
             });
 
             if (tabName === 'news' && !newsLoadedOnce) {
@@ -545,28 +771,34 @@ Coming but not soon:
         }
 
         // ------------------------------------------------------------
-        // 4. 香港時區 (HKT) 時間計算與即時倒數
+        // 5. 香港時區日期與倒數計算
         // ------------------------------------------------------------
         function getHKTTodayISO() {
             const nowHK = new Date(Date.now() + 8 * 60 * 60 * 1000);
             return nowHK.toISOString().slice(0, 10);
         }
 
-        function getEventStartTimestampHKT(ev) {
-            const t = (!ev.all_day && ev.start_time && /^\d{2}:\d{2}$/.test(ev.start_time)) ? ev.start_time : '00:00';
-            return new Date(`${ev.date}T${t}:00+08:00`).getTime();
+        function formatShortDate(iso) {
+            const [, m, d] = iso.split('-');
+            return `${d}/${m}`;
         }
 
-        function getRelativeDayBadge(dateISO) {
+        function formatDateWithWeekday(iso) {
+            const [y, m, d] = iso.split('-').map(Number);
+            const wk = ['日', '一', '二', '三', '四', '五', '六'][new Date(y, m - 1, d).getDay()];
+            return `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')} (${wk})`;
+        }
+
+        function getCountdownInfo(dateISO) {
             const todayISO = getHKTTodayISO();
             const d1 = new Date(`${todayISO}T00:00:00+08:00`).getTime();
             const d2 = new Date(`${dateISO}T00:00:00+08:00`).getTime();
-            const diffDays = Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
+            const diff = Math.round((d2 - d1) / 86400000);
 
-            if (diffDays === 0) return { text: '今日', cls: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' };
-            if (diffDays === 1) return { text: '明日', cls: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40' };
-            if (diffDays > 1) return { text: `${diffDays}日後`, cls: 'bg-purple-500/20 text-purple-200 border-purple-500/30' };
-            return { text: `${Math.abs(diffDays)}日前`, cls: 'bg-slate-800 text-slate-400 border-slate-700' };
+            if (diff === 0) return { text: '今日', cls: 'bg-lime-400/20 text-lime-300 border-lime-400/60 shadow-[0_0_12px_rgba(163,230,53,0.3)]' };
+            if (diff === 1) return { text: '明日', cls: 'bg-cyan-400/20 text-cyan-200 border-cyan-400/60 shadow-[0_0_12px_rgba(34,211,238,0.3)]' };
+            if (diff > 1) return { text: `倒數 ${diff} 天`, cls: 'bg-fuchsia-500/20 text-fuchsia-200 border-fuchsia-400/60 shadow-[0_0_12px_rgba(217,70,239,0.3)]' };
+            return { text: '已結束', cls: 'bg-slate-800/80 text-slate-400 border-slate-600/50' };
         }
 
         function formatHKTDateTime(isoStr) {
@@ -577,47 +809,11 @@ Coming but not soon:
                     timeZone: 'Asia/Hong_Kong',
                     month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false
                 }) + ' HKT';
-            } catch {
-                return isoStr;
-            }
-        }
-
-        function startCountdown() {
-            if (countdownInterval) clearInterval(countdownInterval);
-            const update = () => {
-                const now = Date.now();
-                const upcoming = (scheduleData.events || [])
-                    .map(ev => ({ ...ev, ts: getEventStartTimestampHKT(ev) }))
-                    .filter(ev => !isNaN(ev.ts) && ev.ts > now)
-                    .sort((a, b) => a.ts - b.ts);
-
-                const nextEv = upcoming[0];
-                if (!nextEv) {
-                    document.getElementById('countdownTitle').textContent = '目前沒有即將到來的定時行程';
-                    document.getElementById('countdownMeta').textContent = '可到「更新行程」貼上最新連登置頂帖同步';
-                    document.getElementById('countdownDateBadge').textContent = 'HKT';
-                    ['cdDays', 'cdHours', 'cdMins', 'cdSecs'].forEach(id => document.getElementById(id).textContent = '00');
-                    return;
-                }
-
-                const diff = Math.max(0, nextEv.ts - now);
-                document.getElementById('cdDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
-                document.getElementById('cdHours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
-                document.getElementById('cdMins').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
-                document.getElementById('cdSecs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
-
-                const timeText = nextEv.all_day ? '全天' : (nextEv.start_time || '全天');
-                document.getElementById('countdownDateBadge').textContent = `${formatDisplayDate(nextEv.date)} ${timeText} HKT`;
-                document.getElementById('countdownTitle').textContent = nextEv.title;
-                const mem = (nextEv.members || []).join(', ');
-                document.getElementById('countdownMeta').textContent = [mem ? `👤 ${mem}` : '', nextEv.location ? `📍 ${nextEv.location}` : ''].filter(Boolean).join('  •  ');
-            };
-            update();
-            countdownInterval = setInterval(update, 1000);
+            } catch { return isoStr; }
         }
 
         // ------------------------------------------------------------
-        // 5. Google Calendar 連結與 .ics 匯出
+        // 6. Google Calendar 連結與 .ics 匯出 (Asia/Hong_Kong)
         // ------------------------------------------------------------
         function compactDate(iso) { return iso.replace(/-/g, ''); }
 
@@ -627,33 +823,33 @@ Coming but not soon:
             return `${dt.getUTCFullYear()}${String(dt.getUTCMonth() + 1).padStart(2, '0')}${String(dt.getUTCDate()).padStart(2, '0')}`;
         }
 
-        function getCalendarDateRange(ev) {
+        function getCalendarRange(ev) {
             if (ev.all_day || !ev.start_time || !/^\d{2}:\d{2}$/.test(ev.start_time)) {
                 return { start: compactDate(ev.date), end: addDaysCompact(ev.date, 1), isAllDay: true };
             }
             const [y, m, d] = ev.date.split('-').map(Number);
             const [sh, sm] = ev.start_time.split(':').map(Number);
-            const startStr = `${compactDate(ev.date)}T${String(sh).padStart(2, '0')}${String(sm).padStart(2, '0')}00`;
+            const start = `${compactDate(ev.date)}T${String(sh).padStart(2, '0')}${String(sm).padStart(2, '0')}00`;
 
-            let endStr = '';
+            let end = '';
             if (ev.end_time && /^\d{2}:\d{2}$/.test(ev.end_time)) {
                 const [eh, em] = ev.end_time.split(':').map(Number);
-                endStr = `${compactDate(ev.date)}T${String(eh).padStart(2, '0')}${String(em).padStart(2, '0')}00`;
+                end = `${compactDate(ev.date)}T${String(eh).padStart(2, '0')}${String(em).padStart(2, '0')}00`;
             } else {
                 const endDt = new Date(Date.UTC(y, m - 1, d, sh + 2, sm, 0));
-                endStr = `${endDt.getUTCFullYear()}${String(endDt.getUTCMonth() + 1).padStart(2, '0')}${String(endDt.getUTCDate()).padStart(2, '0')}T${String(endDt.getUTCHours()).padStart(2, '0')}${String(endDt.getUTCMinutes()).padStart(2, '0')}00`;
+                end = `${endDt.getUTCFullYear()}${String(endDt.getUTCMonth() + 1).padStart(2, '0')}${String(endDt.getUTCDate()).padStart(2, '0')}T${String(endDt.getUTCHours()).padStart(2, '0')}${String(endDt.getUTCMinutes()).padStart(2, '0')}00`;
             }
-            return { start: startStr, end: endStr, isAllDay: false };
+            return { start, end, isAllDay: false };
         }
 
         function buildGoogleCalendarUrl(ev) {
-            const { start, end } = getCalendarDateRange(ev);
+            const { start, end } = getCalendarRange(ev);
             const memStr = (ev.members && ev.members.length) ? ` (${ev.members.join(', ')})` : '';
             const details = [
                 ev.notes ? `備註：${ev.notes}` : '',
                 ev.is_private ? '類型：非公開活動' : '',
                 ev.is_replay ? '類型：節目重播' : '',
-                `來源：COLLAR 行程追蹤 (${scheduleData.thread_url || 'https://lih.kg/GdfhMgX'})`
+                `來源：COLLAR // SCHEDULE (${scheduleData.thread_url || 'https://lih.kg/GdfhMgX'})`
             ].filter(Boolean).join('\n');
 
             const params = new URLSearchParams({
@@ -683,12 +879,12 @@ Coming but not soon:
             ].join('\r\n');
 
             const body = eventsArr.map((ev, i) => {
-                const { start, end, isAllDay } = getCalendarDateRange(ev);
+                const { start, end, isAllDay } = getCalendarRange(ev);
                 const memStr = (ev.members && ev.members.length) ? ` (${ev.members.join(', ')})` : '';
                 const desc = [ev.notes, ev.is_private ? '非公開' : '', ev.is_replay ? '重播' : ''].filter(Boolean).join(' | ');
                 return [
                     'BEGIN:VEVENT',
-                    `UID:collar-${ev.date}-${i}-${Date.now()}@collar-tracker.hk`,
+                    `UID:collar-${ev.date}-${i}-${Date.now()}@collar-schedule.hk`,
                     isAllDay ? `DTSTART;VALUE=DATE:${start}` : `DTSTART;TZID=Asia/Hong_Kong:${start}`,
                     isAllDay ? `DTEND;VALUE=DATE:${end}` : `DTEND;TZID=Asia/Hong_Kong:${end}`,
                     `SUMMARY:${escapeICS(`[COLLAR] ${ev.title}${memStr}`)}`,
@@ -711,212 +907,205 @@ Coming but not soon:
         }
 
         function downloadSingleICS(idx) {
-            const ev = currentFilteredEvents[idx];
+            const ev = filteredEvents[idx];
             if (ev) downloadICS([ev], `COLLAR_${ev.date}.ics`);
         }
 
         function exportFilteredICS() {
-            if (!currentFilteredEvents.length) {
-                showToast('目前篩選條件下沒有行程可匯出');
+            if (!filteredEvents.length) {
+                showToast('目前篩選條件下沒有可匯出的行程');
                 return;
             }
-            downloadICS(currentFilteredEvents, 'COLLAR_篩選行程.ics');
+            downloadICS(filteredEvents, 'COLLAR_行程表.ics');
         }
 
         // ------------------------------------------------------------
-        // 6. 渲染行程表與延伸清單
+        // 7. 渲染成員膠囊、電子演唱會門票網格與延伸清單
         // ------------------------------------------------------------
-        function formatDisplayDate(isoDate) {
-            const [y, m, d] = isoDate.split('-').map(Number);
-            const dt = new Date(y, m - 1, d);
-            const wk = ['日', '一', '二', '三', '四', '五', '六'];
-            return `${d}/${m} (${wk[dt.getDay()]})`;
-        }
-
-        function renderMemberFilters() {
-            document.getElementById('memberFilterContainer').innerHTML = MEMBERS_CONFIG.map(m => {
-                const active = activeMemberFilter === m.id;
-                const cls = active ? `${m.activeBg} text-white shadow-md border-transparent` : `${m.bg} text-slate-300 hover:text-white border-white/10`;
-                return `<button onclick="setMemberFilter('${m.id}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold border transition shrink-0 cursor-pointer ${cls}">${m.label}</button>`;
+        function renderMemberPills() {
+            document.getElementById('memberFilterRow').innerHTML = MEMBER_PILLS.map(m => {
+                const isActive = activeMember === m.id;
+                const cls = isActive ? m.active : m.idle;
+                return `<button onclick="setMemberFilter('${m.id}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold border transition shrink-0 cursor-pointer ${cls}">${m.label}</button>`;
             }).join('');
         }
 
         function setMemberFilter(id) {
-            activeMemberFilter = id;
-            renderMemberFilters();
+            activeMember = id;
+            renderMemberPills();
             renderSchedule();
         }
 
-        function getMemberBadgeClass(name) {
-            const found = MEMBERS_CONFIG.find(m => m.id.toLowerCase() === String(name).toLowerCase());
-            return found ? found.badge : 'bg-slate-700 text-slate-200 border border-white/10';
+        function matchesMember(membersArr) {
+            if (activeMember === 'ALL') return true;
+            const lower = (membersArr || []).map(x => String(x).toLowerCase());
+            return lower.includes(activeMember.toLowerCase()) || lower.includes('all');
         }
 
         function renderSchedule() {
-            const hidePrivate = document.getElementById('toggleHidePrivate').checked;
-            const hideReplay = document.getElementById('toggleHideReplay').checked;
             const upcomingOnly = document.getElementById('toggleUpcomingOnly').checked;
+            const hidePrivateReplay = document.getElementById('toggleHidePrivateReplay').checked;
             const todayISO = getHKTTodayISO();
 
-            currentFilteredEvents = (scheduleData.events || [])
+            filteredEvents = (scheduleData.events || [])
                 .filter(ev => {
-                    if (hidePrivate && ev.is_private) return false;
-                    if (hideReplay && ev.is_replay) return false;
                     if (upcomingOnly && ev.date < todayISO) return false;
-                    if (activeMemberFilter !== 'ALL_FILTER') {
-                        const mems = (ev.members || []).map(x => x.toLowerCase());
-                        if (activeMemberFilter === 'All') return mems.includes('all');
-                        return mems.includes(activeMemberFilter.toLowerCase()) || mems.includes('all');
-                    }
-                    return true;
+                    if (hidePrivateReplay && (ev.is_private || ev.is_replay)) return false;
+                    return matchesMember(ev.members);
                 })
                 .sort((a, b) => {
                     if (a.date !== b.date) return a.date.localeCompare(b.date);
                     return (a.start_time || '23:59').localeCompare(b.start_time || '23:59');
                 });
 
-            document.getElementById('eventCountLabel').textContent = `顯示 ${currentFilteredEvents.length} 項行程`;
-
-            const container = document.getElementById('timelineContainer');
-            if (!currentFilteredEvents.length) {
-                container.innerHTML = `
-                    <div class="glass-card rounded-2xl p-8 text-center space-y-2">
-                        <div class="text-3xl">🗓️</div>
-                        <div class="text-sm font-semibold text-slate-300">沒有符合篩選條件的行程</div>
-                        <button onclick="setMemberFilter('ALL_FILTER')" class="text-xs text-cyan-400 hover:underline cursor-pointer">顯示全部行程</button>
+            const grid = document.getElementById('ticketGrid');
+            if (!filteredEvents.length) {
+                grid.innerHTML = `
+                    <div class="md:col-span-2 cyber-panel rounded-2xl p-10 text-center space-y-2.5">
+                        <div class="font-cyber text-slate-500 text-sm tracking-widest">NO TICKETS FOUND</div>
+                        <div class="text-xs text-slate-400">目前篩選條件下沒有符合的行程</div>
+                        <button onclick="setMemberFilter('ALL')" class="px-3.5 py-1.5 rounded-full bg-fuchsia-500/20 border border-fuchsia-400/40 text-fuchsia-200 text-xs font-bold cursor-pointer">顯示全部成員</button>
                     </div>`;
             } else {
-                const grouped = {};
-                currentFilteredEvents.forEach((ev, idx) => {
-                    if (!grouped[ev.date]) grouped[ev.date] = [];
-                    grouped[ev.date].push({ ev, idx });
-                });
+                grid.innerHTML = filteredEvents.map((ev, idx) => {
+                    const gcalUrl = buildGoogleCalendarUrl(ev);
+                    const cd = getCountdownInfo(ev.date);
+                    const dateTimeText = `${formatDateWithWeekday(ev.date)} ${ev.all_day ? '全天' : (ev.start_time || '全天')}`;
+                    const memText = (ev.members && ev.members.length) ? `(${ev.members.join(', ')})` : '';
+                    const locLine = [ev.location || '待定 / 線上', memText].filter(Boolean).join(' ');
 
-                container.innerHTML = Object.keys(grouped).sort().map(dateKey => {
-                    const rel = getRelativeDayBadge(dateKey);
-                    const cards = grouped[dateKey].map(({ ev, idx }) => {
-                        const gcalUrl = buildGoogleCalendarUrl(ev);
-                        const timeLabel = ev.all_day ? '全天' : (ev.end_time ? `${ev.start_time} - ${ev.end_time}` : (ev.start_time || '全天'));
-                        const memBadges = (ev.members || []).map(m =>
-                            `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${getMemberBadgeClass(m)}">${escapeHtml(m)}</span>`
-                        ).join('');
-
-                        return `
-                            <article class="glass-card rounded-2xl p-4 hover:border-fuchsia-500/35 transition flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                                <div class="space-y-2 flex-1">
-                                    <div class="flex flex-wrap items-center gap-2">
-                                        <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 border border-white/10 text-xs font-bold text-cyan-300 tabular-nums">${timeLabel}</span>
-                                        ${memBadges}
-                                        ${ev.is_private ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30">非公開</span>' : ''}
-                                        ${ev.is_replay ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">重播</span>' : ''}
-                                    </div>
-                                    <h3 class="text-base font-bold text-white leading-snug">${escapeHtml(ev.title)}</h3>
-                                    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-400">
-                                        ${ev.location ? `<span>📍 ${escapeHtml(ev.location)}</span>` : ''}
-                                        ${ev.notes ? `<span class="text-fuchsia-300/90">📝 ${escapeHtml(ev.notes)}</span>` : ''}
-                                    </div>
-                                </div>
-                                <div class="flex items-center gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-white/10">
-                                    <a href="${gcalUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-purple-600/90 to-fuchsia-600/90 hover:from-purple-500 hover:to-fuchsia-500 text-white text-xs font-bold shadow-md shadow-purple-900/30 transition">
-                                        <span>📅</span> 加入 Google 日曆
-                                    </a>
-                                    <button onclick="downloadSingleICS(${idx})" class="px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-white/10 text-xs font-semibold transition cursor-pointer">
-                                        下載 .ics
-                                    </button>
-                                </div>
-                            </article>
-                        `;
-                    }).join('');
+                    const tagsHtml = [
+                        ev.is_private ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">非公開</span>' : '',
+                        ev.is_replay ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">重播</span>' : '',
+                        ev.notes ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-white/5 text-slate-300 border border-white/10">${escapeHtml(ev.notes)}</span>` : ''
+                    ].filter(Boolean).join('');
 
                     return `
-                        <div class="space-y-3">
-                            <div class="flex items-center gap-2.5">
-                                <span class="px-3 py-1 rounded-xl bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border border-cyan-400/30 text-sm font-extrabold text-white">
-                                    ${formatDisplayDate(dateKey)}
-                                </span>
-                                <span class="px-2 py-0.5 rounded-lg border text-[11px] font-bold ${rel.cls}">${rel.text}</span>
-                                <div class="h-px flex-1 bg-gradient-to-r from-white/15 to-transparent"></div>
+                        <article class="ticket-card">
+                            <div class="ticket-holo-corner"></div>
+
+                            <!-- 左側主要資訊區 (~74%) -->
+                            <div class="relative z-10 flex-1 min-w-0 p-4 sm:p-5 flex flex-col justify-between gap-3.5">
+                                <div class="space-y-2">
+                                    <div class="flex flex-wrap items-start gap-1.5">
+                                        <h3 class="text-sm sm:text-base font-extrabold text-white leading-snug tracking-tight">
+                                            ${escapeHtml(ev.title)}
+                                        </h3>
+                                    </div>
+                                    ${tagsHtml ? `<div class="flex flex-wrap items-center gap-1.5">${tagsHtml}</div>` : ''}
+
+                                    <div class="space-y-1 pt-0.5 text-xs text-slate-300">
+                                        <div class="flex items-center gap-2">
+                                            <svg class="w-3.5 h-3.5 text-fuchsia-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                            <span class="font-medium tabular-nums">${escapeHtml(dateTimeText)}</span>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <svg class="w-3.5 h-3.5 text-cyan-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                            <span class="truncate text-slate-300">${escapeHtml(locLine)}</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 底部操作按鈕列 -->
+                                <div class="flex flex-wrap items-center gap-2 pt-1">
+                                    <a href="${gcalUrl}" target="_blank" rel="noopener noreferrer" class="btn-gcal-neon px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold inline-flex items-center gap-1">
+                                        <span>+</span> Google Calendar
+                                    </a>
+                                    <button onclick="downloadSingleICS(${idx})" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 text-slate-300 hover:text-white text-[11px] sm:text-xs font-semibold transition cursor-pointer">
+                                        ↓ .ics 下載
+                                    </button>
+                                </div>
                             </div>
-                            <div class="space-y-3 pl-0 sm:pl-2">${cards}</div>
-                        </div>
+
+                            <!-- 右側門票存根區 (~26%) -->
+                            <div class="ticket-stub w-[92px] sm:w-[106px] shrink-0 px-2.5 py-4 flex flex-col items-center justify-between gap-3">
+                                <span class="px-2 py-0.5 rounded-full border text-[10px] sm:text-[11px] font-extrabold text-center whitespace-nowrap ${cd.cls}">
+                                    ${cd.text}
+                                </span>
+                                <div class="w-full px-1.5 space-y-1">
+                                    <div class="ticket-barcode"></div>
+                                    <div class="font-cyber text-[8px] text-center text-slate-500 tracking-widest">PASS // ${String(idx + 1).padStart(2, '0')}</div>
+                                </div>
+                            </div>
+                        </article>
                     `;
                 }).join('');
             }
 
-            // 渲染常駐 / 上映中與 Coming Soon
-            renderRichList('ongoingList', scheduleData.ongoing || []);
-            const soonItems = (scheduleData.coming_soon || []).filter(x => x.tier !== 'later');
-            const laterItems = (scheduleData.coming_soon || []).filter(x => x.tier === 'later');
-            renderRichList('comingSoonList', soonItems);
-            renderRichList('comingLaterList', laterItems);
+            // 渲染 Ongoing 與 Coming Soon（同步套用成員篩選）
+            const ongoingFiltered = (scheduleData.ongoing || []).filter(item => matchesMember(item.members));
+            const soonFiltered = (scheduleData.coming_soon || []).filter(item => item.tier !== 'later' && matchesMember(item.members));
+            const laterFiltered = (scheduleData.coming_soon || []).filter(item => item.tier === 'later' && matchesMember(item.members));
+
+            document.getElementById('ongoingCount').textContent = ongoingFiltered.length;
+            document.getElementById('comingCount').textContent = soonFiltered.length + laterFiltered.length;
+
+            renderSimpleList('ongoingList', ongoingFiltered);
+            renderSimpleList('comingSoonList', soonFiltered);
+            renderSimpleList('comingLaterList', laterFiltered);
         }
 
-        function renderRichList(elId, items) {
+        function renderSimpleList(elId, items) {
             const el = document.getElementById(elId);
             if (!items.length) {
-                el.innerHTML = '<li class="text-slate-500 text-xs">暫無項目</li>';
+                el.innerHTML = '<li class="text-xs text-slate-500 py-1">無符合項目</li>';
                 return;
             }
-            el.innerHTML = items.map(item => {
-                const badges = (item.members || []).map(m =>
-                    `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold ${getMemberBadgeClass(m)}">${escapeHtml(m)}</span>`
-                ).join('');
+            el.innerHTML = items.map(it => {
+                const mem = (it.members && it.members.length)
+                    ? `<span class="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] font-bold text-slate-300">${escapeHtml(it.members.join(', '))}</span>`
+                    : '';
+                const note = it.note ? `<span class="text-[11px] text-slate-400">${escapeHtml(it.note)}</span>` : '';
                 return `
-                    <li class="bg-slate-900/65 rounded-xl p-2.5 border border-white/5 space-y-1">
-                        <div class="font-medium text-slate-200 leading-snug">${escapeHtml(item.title)}</div>
-                        <div class="flex flex-wrap items-center gap-1.5">
-                            ${badges}
-                            ${item.note ? `<span class="text-[11px] text-slate-400">${escapeHtml(item.note)}</span>` : ''}
-                        </div>
+                    <li class="p-2.5 rounded-xl bg-[#0b0b14] border border-white/5 flex flex-wrap items-center justify-between gap-2">
+                        <span class="font-medium text-slate-200">${escapeHtml(it.title)}</span>
+                        <div class="flex items-center gap-1.5">${mem}${note}</div>
                     </li>`;
             }).join('');
         }
 
         // ------------------------------------------------------------
-        // 7. 最新新聞 (rss2json + allorigins 雙重備援)
+        // 8. 新聞分頁 (rss2json + allorigins 雙代理備援)
         // ------------------------------------------------------------
         const NEWS_MEMBERS = ['COLLAR', 'Marf', 'Gao', 'Day', 'Candy', 'Winka', 'Ivy', 'Sumling'];
 
-        function renderNewsFilters() {
-            document.getElementById('newsMemberFilters').innerHTML = NEWS_MEMBERS.map(name => {
+        function renderNewsMemberRow() {
+            document.getElementById('newsMemberRow').innerHTML = NEWS_MEMBERS.map(name => {
                 const active = currentNewsMember === name;
-                const cls = active ? 'bg-gradient-to-r from-cyan-600 to-purple-600 text-white border-transparent shadow-md' : 'bg-slate-800/80 text-slate-300 hover:text-white border-white/10';
-                return `<button onclick="fetchNews('${name}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold border transition shrink-0 cursor-pointer ${cls}">${name}</button>`;
+                const cls = active
+                    ? 'bg-[#ccff00] text-[#07070c] border-[#ccff00] font-extrabold shadow-[0_0_12px_rgba(204,255,0,0.45)]'
+                    : 'bg-[#141422] text-slate-300 border-white/15 hover:border-fuchsia-400/50';
+                return `<button onclick="fetchNews('${name}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold border transition shrink-0 cursor-pointer ${cls}">${name === 'COLLAR' ? 'COLLAR 全員' : name}</button>`;
             }).join('');
         }
 
         async function fetchNews(memberName) {
             currentNewsMember = memberName;
-            renderNewsFilters();
+            renderNewsMemberRow();
 
-            const container = document.getElementById('newsContainer');
-            container.innerHTML = `
-                <div class="glass-card rounded-2xl p-8 text-center space-y-3">
-                    <div class="w-8 h-8 border-2 border-fuchsia-400 border-t-transparent rounded-full animate-spin mx-auto"></div>
-                    <div class="text-xs text-slate-400">正在載入「${escapeHtml(memberName)}」香港最新娛樂新聞...</div>
+            const listEl = document.getElementById('newsList');
+            listEl.innerHTML = `
+                <div class="md:col-span-2 cyber-panel rounded-2xl p-8 text-center space-y-3">
+                    <div class="w-7 h-7 border-2 border-fuchsia-400 border-t-transparent rounded-full animate-spin mx-auto"></div>
+                    <div class="text-xs text-slate-400">正在載入「${escapeHtml(memberName)}」香港娛樂新聞...</div>
                 </div>`;
 
             const q = memberName === 'COLLAR' ? 'COLLAR 香港' : `COLLAR ${memberName} 香港`;
             const rssUrl = `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=zh-HK&gl=HK&ceid=HK:zh-Hant`;
 
-            // 嘗試 1: rss2json
             try {
                 const r1 = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`);
                 if (r1.ok) {
                     const d1 = await r1.json();
                     if (d1.status === 'ok' && d1.items && d1.items.length > 0) {
-                        renderNewsItems(d1.items.slice(0, 12).map(it => ({
-                            title: it.title,
-                            link: it.link,
-                            source: it.author || '香港媒體',
-                            pubDate: it.pubDate
+                        renderNewsCards(d1.items.slice(0, 12).map(it => ({
+                            title: it.title, link: it.link, source: it.author || '香港媒體', pubDate: it.pubDate
                         })));
                         return;
                     }
                 }
-            } catch (e) { console.warn('rss2json 失敗，改試 allorigins'); }
+            } catch (e) { console.warn('rss2json 失敗，切換 allorigins'); }
 
-            // 嘗試 2: allorigins 解析 XML
             try {
                 const r2 = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(rssUrl)}`);
                 if (r2.ok) {
@@ -924,7 +1113,7 @@ Coming but not soon:
                     const xml = new DOMParser().parseFromString(d2.contents, 'text/xml');
                     const nodes = Array.from(xml.querySelectorAll('item')).slice(0, 12);
                     if (nodes.length > 0) {
-                        renderNewsItems(nodes.map(n => ({
+                        renderNewsCards(nodes.map(n => ({
                             title: n.querySelector('title')?.textContent || '',
                             link: n.querySelector('link')?.textContent || '#',
                             source: n.querySelector('source')?.textContent || '香港媒體',
@@ -935,50 +1124,40 @@ Coming but not soon:
                 }
             } catch (e) { console.warn('allorigins 失敗'); }
 
-            // 優雅降級
             const gnewsUrl = `https://news.google.com/search?q=${encodeURIComponent(q)}&hl=zh-HK&gl=HK&ceid=HK%3Azh-Hant`;
-            container.innerHTML = `
-                <div class="glass-card rounded-2xl p-6 text-center space-y-3">
-                    <div class="text-sm text-slate-300">公開 RSS 代理目前忙碌中，你可以直接開啟 Google News 香港查看「${escapeHtml(memberName)}」最新報導：</div>
-                    <a href="${gnewsUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-purple-600 text-white text-sm font-bold">
+            listEl.innerHTML = `
+                <div class="md:col-span-2 cyber-panel rounded-2xl p-6 text-center space-y-3">
+                    <div class="text-xs sm:text-sm text-slate-300">公開 RSS 代理目前忙碌中，請直接開啟 Google News 香港查看「${escapeHtml(memberName)}」最新報導：</div>
+                    <a href="${gnewsUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl btn-gcal-neon text-xs font-bold">
                         前往 Google News 查看 ↗
                     </a>
                 </div>`;
         }
 
-        function renderNewsItems(items) {
-            document.getElementById('newsContainer').innerHTML = items.map(item => {
-                const dtStr = item.pubDate ? formatHKTDateTime(item.pubDate) : '';
+        function renderNewsCards(items) {
+            document.getElementById('newsList').innerHTML = items.map(it => {
+                const dtStr = it.pubDate ? formatHKTDateTime(it.pubDate) : '';
                 return `
-                    <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="block glass-card rounded-2xl p-4 hover:border-cyan-400/40 transition group">
-                        <div class="flex items-start justify-between gap-3">
-                            <div class="space-y-1.5">
-                                <h3 class="text-sm sm:text-base font-bold text-slate-100 group-hover:text-cyan-300 transition leading-snug">${escapeHtml(item.title)}</h3>
-                                <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
-                                    <span>📰 ${escapeHtml(item.source)}</span>
-                                    ${dtStr ? `<span>•</span><span>${dtStr}</span>` : ''}
-                                </div>
-                            </div>
-                            <span class="text-slate-500 group-hover:text-cyan-400 shrink-0">↗</span>
+                    <a href="${it.link}" target="_blank" rel="noopener noreferrer" class="cyber-panel rounded-2xl p-4 hover:border-fuchsia-500/45 transition group flex flex-col justify-between gap-2.5">
+                        <h3 class="text-sm font-bold text-slate-100 group-hover:text-fuchsia-300 transition leading-snug">${escapeHtml(it.title)}</h3>
+                        <div class="flex items-center justify-between text-[11px] text-slate-400">
+                            <span>${escapeHtml(it.source)}${dtStr ? ` · ${dtStr}` : ''}</span>
+                            <span class="text-slate-500 group-hover:text-fuchsia-300">↗</span>
                         </div>
                     </a>`;
             }).join('');
         }
 
         // ------------------------------------------------------------
-        // 8. API Key 管理、免 Key 規則解析、Gemini 智能解析與匯出 JSON
+        // 9. 工具分頁：API Key 管理、免 Key 規則解析、Gemini 解析與匯出 JSON
         // ------------------------------------------------------------
         function loadSavedApiKey() {
-            const saved = localStorage.getItem(USER_API_KEY_STORAGE) || '';
-            document.getElementById('userApiKeyInput').value = saved;
+            document.getElementById('userApiKeyInput').value = localStorage.getItem(USER_API_KEY_STORAGE) || '';
         }
 
         function saveUserApiKey() {
             const val = document.getElementById('userApiKeyInput').value.trim();
-            if (!val) {
-                showToast('請先輸入 Gemini API Key');
-                return;
-            }
+            if (!val) { showToast('請先輸入 Gemini API Key'); return; }
             localStorage.setItem(USER_API_KEY_STORAGE, val);
             showToast('API Key 已儲存於本機瀏覽器');
         }
@@ -992,13 +1171,9 @@ Coming but not soon:
         function toggleApiKeyVisibility() {
             const input = document.getElementById('userApiKeyInput');
             const btn = document.getElementById('toggleKeyBtn');
-            if (input.type === 'password') {
-                input.type = 'text';
-                btn.textContent = '隱藏';
-            } else {
-                input.type = 'password';
-                btn.textContent = '顯示';
-            }
+            const isPwd = input.type === 'password';
+            input.type = isPwd ? 'text' : 'password';
+            btn.textContent = isPwd ? '隱藏' : '顯示';
         }
 
         function loadSampleRawText() {
@@ -1006,26 +1181,26 @@ Coming but not soon:
             showToast('已載入 (1360) 範例文字');
         }
 
-        // 8A. 免 Key 前端規則解析器
         function runRegexParse() {
             const raw = document.getElementById('lihkgInput').value.trim();
             if (!raw) { showToast('請先貼上連登置頂帖文字'); return; }
 
             const knownMembers = ['Marf', 'Gao', 'Day', 'Candy', 'Winka', 'Ivy', 'Sumling', 'All'];
-            const extractMembers = (str) => {
+            const extractMembers = (str, fallback) => {
                 const found = knownMembers.filter(m => new RegExp(`\\b${m}\\b`, 'i').test(str));
-                return found.length ? found : ['All'];
+                if (found.length) return found;
+                return fallback && fallback.length ? [...fallback] : ['All'];
             };
             const addTwoHours = (t) => {
                 const [h, m] = t.split(':').map(Number);
-                const nh = (h + 2) % 24;
-                return `${String(nh).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+                const total = Math.min(h * 60 + m + 120, 23 * 60 + 59);
+                return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
             };
             const inferYear = (month) => {
                 const nowM = new Date().getMonth() + 1;
                 const nowY = new Date().getFullYear();
-                if (nowM >= 11 && month <= 3) return nowY + 1;
-                if (nowM <= 2 && month >= 11) return nowY - 1;
+                if (month < nowM - 6) return nowY + 1;
+                if (month > nowM + 6) return nowY - 1;
                 return nowY;
             };
 
@@ -1033,67 +1208,83 @@ Coming but not soon:
             const events = [];
             const ongoing = [];
             const coming_soon = [];
-            let section = 'events';
+            let section = 'schedule';
             let currentDate = '';
-            let parentTitle = '';
+            let groupTitle = '';
+            let groupMembers = [];
 
-            const parseEventLine = (dateISO, text) => {
-                const timeMatch = text.match(/(\d{1,2}:\d{2})/);
-                const start_time = timeMatch ? timeMatch[1].padStart(5, '0') : '';
-                const all_day = !start_time;
-                const end_time = all_day ? '' : addTwoHours(start_time);
-                const is_private = /非公開|FC場/i.test(text);
-                const is_replay = /重播/.test(text);
-                const members = extractMembers(text);
-                const cleanTitle = text.replace(/\d{1,2}:\d{2}(\/\d{1,2}:\d{2})?(\(\?\))?/, '').trim();
-                return {
-                    title: cleanTitle || text,
-                    date: dateISO,
-                    start_time,
-                    end_time,
-                    all_day,
-                    location: '',
-                    members,
-                    is_private,
-                    is_replay,
-                    notes: text.includes('(?)') ? '時間待定?' : ''
-                };
-            };
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i];
+                if (/^(source\s*:|https?:\/\/)/i.test(line)) continue;
+                if (/^coming\s+but\s+not\s+soon\s*:?$/i.test(line)) { section = 'later'; continue; }
+                if (/^coming\s+soon\s*:?$/i.test(line)) { section = 'soon'; continue; }
 
-            for (const line of lines) {
-                if (/^coming\s+soon/i.test(line)) { section = 'soon'; continue; }
-                if (/^coming\s+but\s+not\s+soon/i.test(line)) { section = 'later'; continue; }
-                if (line.startsWith('+')) {
-                    const clean = line.replace(/^\+/, '').trim();
-                    ongoing.push({ title: clean, members: extractMembers(clean), note: '' });
-                    continue;
-                }
                 if (section === 'soon' || section === 'later') {
                     coming_soon.push({ title: line, members: extractMembers(line), note: '', tier: section });
                     continue;
                 }
+                if (line.startsWith('+')) {
+                    const body = line.slice(1).trim();
+                    ongoing.push({ title: body, members: extractMembers(body), note: '' });
+                    continue;
+                }
 
-                const dm = line.match(/^(\d{1,2})\/(\d{1,2})(?:-)?\s*(.*)$/);
+                const dm = line.match(/^(\d{1,2})\/(\d{1,2})(-)?\s*(.*)$/);
                 if (dm) {
                     const dd = String(dm[1]).padStart(2, '0');
                     const mm = String(dm[2]).padStart(2, '0');
                     currentDate = `${inferYear(Number(mm))}-${mm}-${dd}`;
-                    const rest = dm[3].trim();
-                    if (!rest) { parentTitle = ''; continue; }
-                    if (!/\d{1,2}:\d{2}/.test(rest) && !/day|anniversary|活動/i.test(rest)) {
-                        parentTitle = rest;
+                    const rest = dm[4].trim();
+                    groupTitle = '';
+                    groupMembers = [];
+                    if (!rest) continue;
+
+                    const tm = rest.match(/^(\d{1,2}:\d{2})(?:\/(\d{1,2}:\d{2}))?\s*(\(\?\))?\s*(.*)$/);
+                    const nextIsSub = i + 1 < lines.length && /^[-•*]/.test(lines[i + 1]);
+                    if (!tm && nextIsSub) {
+                        groupTitle = rest.replace(/\([^)]*\)/g, '').trim();
+                        groupMembers = extractMembers(rest);
                         continue;
                     }
-                    parentTitle = '';
-                    events.push(parseEventLine(currentDate, rest));
-                } else if (line.startsWith('-') && currentDate) {
-                    const rest = line.replace(/^-/, '').trim();
-                    events.push(parseEventLine(currentDate, parentTitle ? `${rest} ${parentTitle}` : rest));
+
+                    const start_time = tm ? tm[1].padStart(5, '0') : '';
+                    const afterTime = tm ? tm[4].trim() : rest;
+                    events.push({
+                        title: afterTime.replace(/\s*(非公開|重播)\s*/g, ' ').trim(),
+                        date: currentDate,
+                        start_time,
+                        end_time: start_time ? addTwoHours(start_time) : '',
+                        all_day: !start_time,
+                        location: '',
+                        members: extractMembers(afterTime),
+                        is_private: /非公開|FC場/i.test(afterTime),
+                        is_replay: /重播/.test(afterTime),
+                        notes: [dm[3] ? '起' : '', tm && tm[3] ? '時間待定' : ''].filter(Boolean).join(' · ')
+                    });
+                } else if (/^[-•*]/.test(line) && currentDate) {
+                    const body = line.replace(/^[-•*]\s*/, '').trim();
+                    const tm = body.match(/^(\d{1,2}:\d{2})(?:\/(\d{1,2}:\d{2}))?\s*(\(\?\))?\s*(.*)$/);
+                    const start_time = tm ? tm[1].padStart(5, '0') : '';
+                    const afterTime = tm ? tm[4].trim() : body;
+                    const extraNotes = [tm && tm[2] ? `場次時間 ${tm[1]}/${tm[2]}` : '', tm && tm[3] ? '時間待定' : ''].filter(Boolean).join(' · ');
+
+                    events.push({
+                        title: groupTitle || afterTime.replace(/\s*(非公開|重播)\s*/g, ' ').trim(),
+                        date: currentDate,
+                        start_time,
+                        end_time: start_time ? addTwoHours(start_time) : '',
+                        all_day: !start_time,
+                        location: groupTitle ? afterTime.replace(/\s*(非公開|重播)\s*/g, ' ').trim() : '',
+                        members: extractMembers(afterTime, groupMembers),
+                        is_private: /非公開|FC場/i.test(afterTime),
+                        is_replay: /重播/.test(afterTime),
+                        notes: extraNotes
+                    });
                 }
             }
 
             if (!events.length) {
-                showToast('無法辨識日期格式（例如 27/12），請檢查內容');
+                showToast('未能辨識有效日期格式（如 27/12），請檢查內容');
                 return;
             }
 
@@ -1102,44 +1293,34 @@ Coming but not soon:
                 issue: scheduleData.issue || 1360,
                 thread_title: '本機規則解析更新',
                 thread_url: scheduleData.thread_url || 'https://lih.kg/GdfhMgX',
-                events,
-                ongoing,
-                coming_soon
+                events, ongoing, coming_soon
             };
             localStorage.setItem(LOCAL_SCHEDULE_KEY, JSON.stringify(newSchedule));
             applyScheduleData(newSchedule, '本機規則解析');
-            document.getElementById('parserStatus').textContent = `✅ 規則解析完成！共更新 ${events.length} 項行程。`;
-            showToast(`免 Key 解析完成，共更新 ${events.length} 項行程！`);
+            document.getElementById('parserStatus').textContent = `✅ 解析成功！共更新 ${events.length} 項行程。`;
+            showToast(`已更新 ${events.length} 項行程`);
             switchTab('schedule');
         }
 
-        // 8B. 使用者自填 Gemini API Key (gemini-2.5-flash) 智能解析
         async function runGeminiParse() {
             const raw = document.getElementById('lihkgInput').value.trim();
             const apiKey = (document.getElementById('userApiKeyInput').value.trim() || localStorage.getItem(USER_API_KEY_STORAGE) || '').trim();
             if (!raw) { showToast('請先貼上連登置頂帖文字'); return; }
-            if (!apiKey) { showToast('請先在上方輸入你的 Gemini API Key，或改用「免 Key 快速規則解析」'); return; }
+            if (!apiKey) { showToast('請先輸入你的 Gemini API Key，或改用免 Key 規則解析'); return; }
 
             const btn = document.getElementById('aiParseBtn');
             btn.disabled = true;
-            btn.innerHTML = `<span class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span> Gemini 解析中...`;
-            document.getElementById('parserStatus').textContent = '正在呼叫 gemini-2.5-flash 解析行程...';
+            btn.textContent = '✨ Gemini 解析中...';
 
-            const todayHK = getHKTTodayISO();
-            const prompt = `你是香港女團 COLLAR 行程整理助手。今天香港日期是 ${todayHK}。
-請把以下連登討論區置頂帖文字解析為嚴格 JSON（不要 markdown 標記）：
+            const prompt = `你是香港女團 COLLAR 行程整理助手。今天香港日期是 ${getHKTTodayISO()}。
+請將以下連登討論區置頂帖解析為嚴格 JSON（不含 markdown）：
 規則：
 1. 自動補齊正確年份（例如 12 月時，1 月活動為明年）。
-2. 時間格式為 HH:MM（24小時制）；無明確時間或紀念日則 all_day=true、start_time=""、end_time=""；有開始無結束則 end_time 預設加 2 小時。
+2. 時間為 HH:MM（24小時制）；無明確時間或紀念日則 all_day=true、start_time=""、end_time=""；無結束時間則 end_time 加 2 小時。
 3. members 只可包含：Marf, Gao, Day, Candy, Winka, Ivy, Sumling, All。
 4. 標註「非公開」或「FC場」則 is_private=true；標註「重播」則 is_replay=true。
-
-輸出結構：
-{
-  "events": [{ "title": "", "date": "YYYY-MM-DD", "start_time": "HH:MM", "end_time": "HH:MM", "all_day": false, "location": "", "members": ["All"], "is_private": false, "is_replay": false, "notes": "" }],
-  "ongoing": [{ "title": "", "members": ["All"], "note": "" }],
-  "coming_soon": [{ "title": "", "members": ["All"], "note": "", "tier": "soon 或 later" }]
-}
+輸出格式：
+{"events":[{"title":"","date":"YYYY-MM-DD","start_time":"HH:MM","end_time":"HH:MM","all_day":false,"location":"","members":["All"],"is_private":false,"is_replay":false,"notes":""}],"ongoing":[{"title":"","members":["All"],"note":""}],"coming_soon":[{"title":"","members":["All"],"note":"","tier":"soon 或 later"}]}
 
 原文：
 ${raw}`;
@@ -1155,12 +1336,8 @@ ${raw}`;
                 });
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 const data = await res.json();
-                const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-                const parsed = JSON.parse(text);
-
-                if (!parsed || !Array.isArray(parsed.events) || !parsed.events.length) {
-                    throw new Error('回傳行程為空');
-                }
+                const parsed = JSON.parse(data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}');
+                if (!Array.isArray(parsed.events) || !parsed.events.length) throw new Error('回傳行程為空');
 
                 const newSchedule = {
                     updated_at: new Date().toISOString(),
@@ -1174,14 +1351,14 @@ ${raw}`;
                 localStorage.setItem(LOCAL_SCHEDULE_KEY, JSON.stringify(newSchedule));
                 applyScheduleData(newSchedule, 'Gemini AI 解析');
                 document.getElementById('parserStatus').textContent = `✅ Gemini AI 解析成功！共更新 ${parsed.events.length} 項行程。`;
-                showToast(`Gemini AI 已成功更新 ${parsed.events.length} 項行程！`);
+                showToast(`Gemini AI 已更新 ${parsed.events.length} 項行程`);
                 switchTab('schedule');
             } catch (err) {
-                document.getElementById('parserStatus').textContent = `⚠️ Gemini 解析失敗（${err.message}），請檢查 API Key 或改用「免 Key 快速規則解析」。`;
+                document.getElementById('parserStatus').textContent = `⚠️ Gemini 解析失敗（${err.message}），請檢查 API Key。`;
                 showToast('Gemini 解析失敗，請檢查 API Key');
             } finally {
                 btn.disabled = false;
-                btn.innerHTML = `<span>✨</span> 使用我的 Gemini API Key 智能解析`;
+                btn.textContent = '✨ 使用 Gemini AI 智能解析 (gemini-2.5-flash)';
             }
         }
 
@@ -1195,11 +1372,11 @@ ${raw}`;
             a.click();
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
-            showToast('已匯出 schedule.json，可直接上傳至 GitHub');
+            showToast('已匯出 schedule.json');
         }
 
         // ------------------------------------------------------------
-        // 9. 工具函式與初始化
+        // 10. 工具函式與初始化
         // ------------------------------------------------------------
         let toastTimer = null;
         function showToast(msg) {
@@ -1207,7 +1384,7 @@ ${raw}`;
             document.getElementById('toastText').textContent = msg;
             el.classList.remove('opacity-0', 'translate-y-3');
             if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => el.classList.add('opacity-0', 'translate-y-3'), 3200);
+            toastTimer = setTimeout(() => el.classList.add('opacity-0', 'translate-y-3'), 3000);
         }
 
         function escapeHtml(str) {
@@ -1215,8 +1392,8 @@ ${raw}`;
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            renderMemberFilters();
-            renderNewsFilters();
+            renderMemberPills();
+            renderNewsMemberRow();
             loadSavedApiKey();
             switchTab('schedule');
             initScheduleData();
