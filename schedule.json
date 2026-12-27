@@ -1,101 +1,17 @@
 {
-  "updated_at": "2026-12-27T20:43:22.247837+08:00",
+  "updated_at": "2026-12-28T05:54:52.942338+08:00",
   "issue": 1360,
   "thread_title": "COLLAR討論區 (1360) Marf叱咤樂壇及咖啡巡禮簽名會！Day配音《憤怒鳥大電影3》首映禮！",
   "thread_url": "https://lihkg.com/thread/4195026/page/1",
-  "source_hash": "7c46154d7b3990e62250bd851ec00127f792758a9c5c867f88f72231e9a23c2a",
+  "source_hash": "dac450107b1ffd12e0d0511dbbbc41b8fa337f2011943a6ea90b7990950ce63d",
   "events": [
-    {
-      "title": "《憤怒鳥大電影3》首映禮活動",
-      "date": "2026-12-27",
-      "start_time": "15:00",
-      "end_time": "17:00",
-      "all_day": false,
-      "location": "新城市廣場",
-      "members": [
-        "Day"
-      ],
-      "is_private": false,
-      "is_replay": false,
-      "notes": ""
-    },
-    {
-      "title": "《dear diary》簽碟活動",
-      "date": "2026-12-27",
-      "start_time": "15:00",
-      "end_time": "17:00",
-      "all_day": false,
-      "location": "菲來啡去 FILM COFFEE HK",
-      "members": [
-        "Winka"
-      ],
-      "is_private": false,
-      "is_replay": false,
-      "notes": ""
-    },
-    {
-      "title": "《憤怒鳥大電影3》見面場",
-      "date": "2026-12-27",
-      "start_time": "",
-      "end_time": "",
-      "all_day": true,
-      "location": "",
-      "members": [
-        "Day"
-      ],
-      "is_private": false,
-      "is_replay": false,
-      "notes": ""
-    },
-    {
-      "title": "14:15/14:30 新城市廣場",
-      "date": "2026-12-27",
-      "start_time": "",
-      "end_time": "",
-      "all_day": true,
-      "location": "",
-      "members": [
-        "All"
-      ],
-      "is_private": false,
-      "is_replay": false,
-      "notes": "映前"
-    },
-    {
-      "title": "16:40 新城市廣場",
-      "date": "2026-12-27",
-      "start_time": "",
-      "end_time": "",
-      "all_day": true,
-      "location": "",
-      "members": [
-        "All"
-      ],
-      "is_private": true,
-      "is_replay": false,
-      "notes": "FC場"
-    },
-    {
-      "title": "18:30 又一城",
-      "date": "2026-12-27",
-      "start_time": "",
-      "end_time": "",
-      "all_day": true,
-      "location": "",
-      "members": [
-        "All"
-      ],
-      "is_private": false,
-      "is_replay": false,
-      "notes": "映前"
-    },
     {
       "title": "881都是我的流行曲",
       "date": "2026-12-28",
       "start_time": "00:00",
       "end_time": "02:00",
       "all_day": false,
-      "location": "NEW",
+      "location": "",
       "members": [
         "Winka"
       ],
@@ -176,6 +92,20 @@
       "notes": ""
     },
     {
+      "title": "Sumling洗滌心靈不丹之旅 EP2 Scheduled",
+      "date": "2027-01-06",
+      "start_time": "18:00",
+      "end_time": "20:00",
+      "all_day": false,
+      "location": "",
+      "members": [
+        "Sumling"
+      ],
+      "is_private": false,
+      "is_replay": false,
+      "notes": ""
+    },
+    {
       "title": "Happy Gao Day",
       "date": "2027-01-07",
       "start_time": "",
@@ -246,20 +176,6 @@
       "is_private": false,
       "is_replay": false,
       "notes": ""
-    },
-    {
-      "title": "《金秘書為何那樣》",
-      "date": "2027-01-25",
-      "start_time": "21:30",
-      "end_time": "23:30",
-      "all_day": false,
-      "location": "",
-      "members": [
-        "Ivy"
-      ],
-      "is_private": false,
-      "is_replay": false,
-      "notes": "起 · 時間待定"
     },
     {
       "title": "仁愛堂慈善籃球賽2027",
@@ -333,6 +249,14 @@
       "tier": "soon"
     },
     {
+      "title": "Feb《金秘書為何那樣》",
+      "members": [
+        "Ivy"
+      ],
+      "note": "",
+      "tier": "soon"
+    },
+    {
       "title": "ChillClub",
       "members": [
         "Marf",
@@ -350,17 +274,17 @@
       "tier": "soon"
     },
     {
+      "title": "Apr 原創劇《心跳日記》",
+      "members": [
+        "Candy"
+      ],
+      "note": "",
+      "tier": "later"
+    },
+    {
       "title": "澳門拍攝項目",
       "members": [
         "All"
-      ],
-      "note": "",
-      "tier": "soon"
-    },
-    {
-      "title": "2027 Apr 原創劇《心跳日記》",
-      "members": [
-        "Candy"
       ],
       "note": "",
       "tier": "later"
