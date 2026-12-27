@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-27T08:56:17.289949+08:00",
+  "updated_at": "2026-12-27T20:43:22.247837+08:00",
   "issue": 1360,
   "thread_title": "COLLAR討論區 (1360) Marf叱咤樂壇及咖啡巡禮簽名會！Day配音《憤怒鳥大電影3》首映禮！",
   "thread_url": "https://lihkg.com/thread/4195026/page/1",
-  "source_hash": "458b0528340bcaba56b8dde4380e08edabcf43a26fe711112c9de737faa29d36",
+  "source_hash": "7c46154d7b3990e62250bd851ec00127f792758a9c5c867f88f72231e9a23c2a",
   "events": [
     {
       "title": "《憤怒鳥大電影3》首映禮活動",
@@ -36,44 +36,72 @@
     {
       "title": "《憤怒鳥大電影3》見面場",
       "date": "2026-12-27",
-      "start_time": "14:15",
-      "end_time": "16:15",
-      "all_day": false,
-      "location": "新城市廣場",
+      "start_time": "",
+      "end_time": "",
+      "all_day": true,
+      "location": "",
       "members": [
         "Day"
       ],
       "is_private": false,
       "is_replay": false,
-      "notes": "場次時間 14:15/14:30 · 映前"
+      "notes": ""
     },
     {
-      "title": "《憤怒鳥大電影3》見面場",
+      "title": "14:15/14:30 新城市廣場",
       "date": "2026-12-27",
-      "start_time": "16:40",
-      "end_time": "18:40",
-      "all_day": false,
-      "location": "新城市廣場",
+      "start_time": "",
+      "end_time": "",
+      "all_day": true,
+      "location": "",
       "members": [
-        "Day"
+        "All"
+      ],
+      "is_private": false,
+      "is_replay": false,
+      "notes": "映前"
+    },
+    {
+      "title": "16:40 新城市廣場",
+      "date": "2026-12-27",
+      "start_time": "",
+      "end_time": "",
+      "all_day": true,
+      "location": "",
+      "members": [
+        "All"
       ],
       "is_private": true,
       "is_replay": false,
       "notes": "FC場"
     },
     {
-      "title": "《憤怒鳥大電影3》見面場",
+      "title": "18:30 又一城",
       "date": "2026-12-27",
-      "start_time": "18:30",
-      "end_time": "20:30",
-      "all_day": false,
-      "location": "又一城",
+      "start_time": "",
+      "end_time": "",
+      "all_day": true,
+      "location": "",
       "members": [
-        "Day"
+        "All"
       ],
       "is_private": false,
       "is_replay": false,
       "notes": "映前"
+    },
+    {
+      "title": "881都是我的流行曲",
+      "date": "2026-12-28",
+      "start_time": "00:00",
+      "end_time": "02:00",
+      "all_day": false,
+      "location": "NEW",
+      "members": [
+        "Winka"
+      ],
+      "is_private": false,
+      "is_replay": false,
+      "notes": ""
     },
     {
       "title": "第48屆十大中文金曲 獎項揭曉",
@@ -191,6 +219,21 @@
       "notes": ""
     },
     {
+      "title": "港超聯 至尊沙田vs大埔",
+      "date": "2027-01-10",
+      "start_time": "15:00",
+      "end_time": "17:00",
+      "all_day": false,
+      "location": "沙田運動場",
+      "members": [
+        "Gao",
+        "Candy"
+      ],
+      "is_private": false,
+      "is_replay": false,
+      "notes": ""
+    },
+    {
       "title": "COLLAR 5th anniversary",
       "date": "2027-01-12",
       "start_time": "",
@@ -266,6 +309,14 @@
   ],
   "coming_soon": [
     {
+      "title": "903廣東歌關注組",
+      "members": [
+        "Marf"
+      ],
+      "note": "",
+      "tier": "soon"
+    },
+    {
       "title": "RTHK2 音樂說",
       "members": [
         "Marf"
@@ -296,15 +347,6 @@
         "Gao"
       ],
       "note": "",
-      "tier": "soon"
-    },
-    {
-      "title": "港超聯 至尊沙田vs大埔",
-      "members": [
-        "Gao",
-        "Candy"
-      ],
-      "note": "沙田運動場",
       "tier": "soon"
     },
     {
