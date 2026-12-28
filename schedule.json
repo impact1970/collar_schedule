@@ -1,33 +1,19 @@
 {
-  "updated_at": "2026-12-28T05:54:52.942338+08:00",
+  "updated_at": "2026-12-28T23:42:11.200036+08:00",
   "issue": 1360,
   "thread_title": "COLLAR討論區 (1360) Marf叱咤樂壇及咖啡巡禮簽名會！Day配音《憤怒鳥大電影3》首映禮！",
   "thread_url": "https://lihkg.com/thread/4195026/page/1",
-  "source_hash": "dac450107b1ffd12e0d0511dbbbc41b8fa337f2011943a6ea90b7990950ce63d",
+  "source_hash": "a058d3485eb182e84417552921696b0aaa6176d43534776b5a051881303d63d7",
   "events": [
     {
-      "title": "881都是我的流行曲",
-      "date": "2026-12-28",
-      "start_time": "00:00",
-      "end_time": "02:00",
+      "title": "903廣東歌關注組",
+      "date": "2026-12-29",
+      "start_time": "16:30",
+      "end_time": "18:30",
       "all_day": false,
       "location": "",
       "members": [
-        "Winka"
-      ],
-      "is_private": false,
-      "is_replay": false,
-      "notes": ""
-    },
-    {
-      "title": "第48屆十大中文金曲 獎項揭曉",
-      "date": "2026-12-28",
-      "start_time": "12:30",
-      "end_time": "14:30",
-      "all_day": false,
-      "location": "香港電台",
-      "members": [
-        "Ivy"
+        "Marf"
       ],
       "is_private": false,
       "is_replay": false,
@@ -135,12 +121,12 @@
       "notes": ""
     },
     {
-      "title": "戴穎話呢日攪5周年活動",
+      "title": "MCP x COLLAR 5th Anniversary Celebration Party",
       "date": "2027-01-09",
-      "start_time": "",
-      "end_time": "",
-      "all_day": true,
-      "location": "",
+      "start_time": "14:00",
+      "end_time": "16:00",
+      "all_day": false,
+      "location": "NEW",
       "members": [
         "All"
       ],
@@ -224,14 +210,6 @@
     }
   ],
   "coming_soon": [
-    {
-      "title": "903廣東歌關注組",
-      "members": [
-        "Marf"
-      ],
-      "note": "",
-      "tier": "soon"
-    },
     {
       "title": "RTHK2 音樂說",
       "members": [
