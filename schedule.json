@@ -1,24 +1,10 @@
 {
-  "updated_at": "2026-12-28T23:42:11.200036+08:00",
-  "issue": 1360,
-  "thread_title": "COLLAR討論區 (1360) Marf叱咤樂壇及咖啡巡禮簽名會！Day配音《憤怒鳥大電影3》首映禮！",
-  "thread_url": "https://lihkg.com/thread/4195026/page/1",
-  "source_hash": "a058d3485eb182e84417552921696b0aaa6176d43534776b5a051881303d63d7",
+  "updated_at": "2026-12-29T22:37:32.882292+08:00",
+  "issue": 1361,
+  "thread_title": "COLLAR討論區 (1361) Ivy奪RTHK新人獎金獎！全員出席叱咤樂壇流行榜頒獎典禮！",
+  "thread_url": "https://lihkg.com/thread/4196802/page/1",
+  "source_hash": "0d59ea1c18511e0c3e983b45665893ea98160ccc1e5bc9f15062f98cbe366079",
   "events": [
-    {
-      "title": "903廣東歌關注組",
-      "date": "2026-12-29",
-      "start_time": "16:30",
-      "end_time": "18:30",
-      "all_day": false,
-      "location": "",
-      "members": [
-        "Marf"
-      ],
-      "is_private": false,
-      "is_replay": false,
-      "notes": ""
-    },
     {
       "title": "Lyman舞士道 EP5",
       "date": "2026-12-30",
@@ -61,6 +47,20 @@
       "is_private": false,
       "is_replay": false,
       "notes": ""
+    },
+    {
+      "title": "冰上火花",
+      "date": "2027-01-04",
+      "start_time": "23:35",
+      "end_time": "23:59",
+      "all_day": false,
+      "location": "",
+      "members": [
+        "Gao"
+      ],
+      "is_private": false,
+      "is_replay": true,
+      "notes": "起"
     },
     {
       "title": "ChillClub錄影",
@@ -140,10 +140,9 @@
       "start_time": "15:00",
       "end_time": "17:00",
       "all_day": false,
-      "location": "沙田運動場",
+      "location": "沙田運動場 UPDATED",
       "members": [
-        "Gao",
-        "Candy"
+        "All"
       ],
       "is_private": false,
       "is_replay": false,
@@ -173,6 +172,20 @@
       "members": [
         "Candy",
         "All"
+      ],
+      "is_private": false,
+      "is_replay": false,
+      "notes": ""
+    },
+    {
+      "title": "電影《寒戰1995：終章》上映",
+      "date": "2027-04-01",
+      "start_time": "",
+      "end_time": "",
+      "all_day": true,
+      "location": "",
+      "members": [
+        "Marf"
       ],
       "is_private": false,
       "is_replay": false,
@@ -257,7 +270,7 @@
         "Candy"
       ],
       "note": "",
-      "tier": "later"
+      "tier": "soon"
     },
     {
       "title": "澳門拍攝項目",
