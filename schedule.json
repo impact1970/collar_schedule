@@ -1,24 +1,10 @@
 {
-  "updated_at": "2026-12-29T22:37:32.882292+08:00",
+  "updated_at": "2026-12-31T07:18:39.036286+08:00",
   "issue": 1361,
   "thread_title": "COLLAR討論區 (1361) Ivy奪RTHK新人獎金獎！全員出席叱咤樂壇流行榜頒獎典禮！",
   "thread_url": "https://lihkg.com/thread/4196802/page/1",
-  "source_hash": "0d59ea1c18511e0c3e983b45665893ea98160ccc1e5bc9f15062f98cbe366079",
+  "source_hash": "b2b382a373918dc9b3db8882e6221d5b3661961b9289c14d25774be688ea0e4e",
   "events": [
-    {
-      "title": "Lyman舞士道 EP5",
-      "date": "2026-12-30",
-      "start_time": "11:30",
-      "end_time": "13:30",
-      "all_day": false,
-      "location": "",
-      "members": [
-        "Gao"
-      ],
-      "is_private": false,
-      "is_replay": true,
-      "notes": ""
-    },
     {
       "title": "第44屆香港電影金像奬",
       "date": "2027-01-01",
@@ -92,6 +78,20 @@
       "notes": ""
     },
     {
+      "title": "金秘書為何那樣: 辦公室見",
+      "date": "2027-01-06",
+      "start_time": "22:25",
+      "end_time": "23:59",
+      "all_day": false,
+      "location": "",
+      "members": [
+        "Ivy"
+      ],
+      "is_private": false,
+      "is_replay": false,
+      "notes": "起"
+    },
+    {
       "title": "Happy Gao Day",
       "date": "2027-01-07",
       "start_time": "",
@@ -126,7 +126,7 @@
       "start_time": "14:00",
       "end_time": "16:00",
       "all_day": false,
-      "location": "NEW",
+      "location": "",
       "members": [
         "All"
       ],
@@ -140,7 +140,7 @@
       "start_time": "15:00",
       "end_time": "17:00",
       "all_day": false,
-      "location": "沙田運動場 UPDATED",
+      "location": "沙田運動場",
       "members": [
         "All"
       ],
