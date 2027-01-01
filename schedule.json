@@ -1,34 +1,19 @@
 {
-  "updated_at": "2026-12-31T21:56:49.051173+08:00",
-  "issue": 1361,
-  "thread_title": "COLLAR討論區 (1361) Ivy奪RTHK新人獎金獎！全員出席叱咤樂壇流行榜頒獎典禮！",
-  "thread_url": "https://lihkg.com/thread/4196802/page/1",
-  "source_hash": "058a768ab954fc9c19378b796fbcb7e14e0c8ca40d4e7511a90f37a55c3ccc3e",
+  "updated_at": "2027-01-02T07:17:13.287055+08:00",
+  "issue": 1362,
+  "thread_title": "COLLAR討論區 (1362) 叱咤十大第十位《SKSKZAZA》！Ivy叱咤新力軍女新人銅獎！",
+  "thread_url": "https://lihkg.com/thread/4197839/page/1",
+  "source_hash": "2e5af6ed1d367302247d95ef6372991171d6d18e85789cfb1b6d678922d7844f",
   "events": [
     {
-      "title": "第44屆香港電影金像奬",
-      "date": "2027-01-01",
-      "start_time": "12:30",
-      "end_time": "14:30",
+      "title": "RTHK2 音樂說",
+      "date": "2027-01-02",
+      "start_time": "00:00",
+      "end_time": "02:00",
       "all_day": false,
       "location": "",
       "members": [
-        "Marf",
-        "Sumling"
-      ],
-      "is_private": false,
-      "is_replay": true,
-      "notes": ""
-    },
-    {
-      "title": "2026年度叱咤樂壇流行榜頒獎典禮",
-      "date": "2027-01-01",
-      "start_time": "19:00",
-      "end_time": "21:00",
-      "all_day": false,
-      "location": "亞博Arena",
-      "members": [
-        "All"
+        "Marf"
       ],
       "is_private": false,
       "is_replay": false,
@@ -83,7 +68,7 @@
       "start_time": "22:25",
       "end_time": "23:59",
       "all_day": false,
-      "location": "",
+      "location": "最新節目表又唔見左",
       "members": [
         "Ivy"
       ],
@@ -223,14 +208,6 @@
     }
   ],
   "coming_soon": [
-    {
-      "title": "RTHK2 音樂說",
-      "members": [
-        "Marf"
-      ],
-      "note": "",
-      "tier": "soon"
-    },
     {
       "title": "黃Viu劇《換味人生》",
       "members": [
